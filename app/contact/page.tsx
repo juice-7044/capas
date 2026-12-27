@@ -10,6 +10,7 @@ export const metadata: Metadata = {
   title: 'Contact | Lola Louis\u2019 Creative & Performing Arts',
   description:
     'Questions about classes, donations, partnerships, or the reopening? Reach the founder and team directly. No \u201cDear Supporter\u201d — a real person replies.',
+  alternates: { canonical: '/contact' },
 }
 
 export default function ContactPage() {

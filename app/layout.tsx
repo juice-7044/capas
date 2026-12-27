@@ -58,9 +58,6 @@ export const metadata: Metadata = {
   creator: "Lola Louis' Creative & Performing Arts",
   publisher: "Lola Louis' Creative & Performing Arts",
   category: 'Nonprofit / Arts Education',
-  alternates: {
-    canonical: '/',
-  },
   openGraph: {
     type: 'website',
     locale: 'en_US',

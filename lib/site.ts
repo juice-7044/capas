@@ -1,4 +1,4 @@
-export const SITE_URL = 'https://www.lolalouiscapas.org'
+export const SITE_URL = 'https://lolalouiscapas.org'
 
 export const SITE = {
   name: "Lola Louis' Creative & Performing Arts",

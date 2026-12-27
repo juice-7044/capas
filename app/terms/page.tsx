@@ -8,6 +8,7 @@ export const metadata: Metadata = {
   title: 'Terms of Use | CAPAS',
   description:
     'The terms that govern your use of the Lola Louis\u2019 Creative & Performing Arts website, including donations, enrollment, and intellectual property.',
+  alternates: { canonical: '/terms' },
 }
 
 const EFFECTIVE = 'Effective August 14, 2026'

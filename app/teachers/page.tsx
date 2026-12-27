@@ -8,6 +8,7 @@ export const metadata: Metadata = {
   title: 'Teach With Us | Lola Louis\u2019 Creative & Performing Arts',
   description:
     'We\u2019re building a roster of working Bronx teaching artists for our reopening — piano, ballet, hip-hop, drums, violin, and theatre. Paid fairly. Apply to teach.',
+  alternates: { canonical: '/teachers' },
 }
 
 const ROLES = [

@@ -8,6 +8,7 @@ export const metadata: Metadata = {
   title: 'Privacy Policy | CAPAS',
   description:
     'How Lola Louis\u2019 Creative & Performing Arts collects, uses, and protects the personal information of donors, families, and website visitors.',
+  alternates: { canonical: '/privacy' },
 }
 
 const EFFECTIVE = 'Effective August 14, 2026'
