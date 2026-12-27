@@ -41,7 +41,7 @@ export default function BoardPage() {
       <PageHero
         eyebrow="Governance & volunteers"
         title="Founding board seats are open."
-        description="A thirty-year institution is reopening from an empty room. We're assembling a working board — people who bring a skill, not just a signature — to help decide what gets built."
+        intro="A thirty-year institution is reopening from an empty room. We're assembling a working board — people who bring a skill, not just a signature — to help decide what gets built."
       />
 
       <section className="bg-off-white py-20 sm:py-28">

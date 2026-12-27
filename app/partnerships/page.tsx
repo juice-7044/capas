@@ -18,7 +18,7 @@ export default function PartnershipsPage() {
       <PageHero
         eyebrow="Build with us"
         title="Your name in the blueprint, not stapled on after."
-        description="We're a pre-launch nonprofit with a thirty-year track record and no building yet. Partner early and you help decide what gets built — the room, the wing, the whole house."
+        intro="We're a pre-launch nonprofit with a thirty-year track record and no building yet. Partner early and you help decide what gets built — the room, the wing, the whole house."
       />
 
       <Sponsorships />

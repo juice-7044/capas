@@ -61,11 +61,6 @@ export function Sponsorships() {
                   : 'border-border bg-card',
               )}
             >
-              {tier.featured && (
-                <span className="mb-4 w-fit rounded-full bg-primary-foreground/10 px-3 py-1 text-xs font-semibold uppercase tracking-wider">
-                  Most chosen
-                </span>
-              )}
               <h3
                 className={cn(
                   'font-display text-xl font-semibold',

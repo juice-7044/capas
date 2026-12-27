@@ -26,7 +26,7 @@ export default function TeachersPage() {
       <PageHero
         eyebrow="Teaching artists"
         title="Teach the block you grew up on."
-        description="When we reopen, every class is led by a working Bronx artist earning a real wage — not a volunteer, not an intern. We're building the roster now, before the doors open."
+        intro="When we reopen, every class is led by a working Bronx artist earning a real wage — not a volunteer, not an intern. We're building the roster now, before the doors open."
       />
 
       <section className="bg-off-white py-20 sm:py-28">

@@ -37,7 +37,7 @@ export default function DonatePage() {
       <PageHero
         eyebrow="Fund a chair"
         title="We reopen when the room fills."
-        description="No classes are running yet — we're honest about that. Every dollar goes to the building, the floors, and the teachers who turn an empty room into a stage. Give what you can; a dollar counts."
+        intro="No classes are running yet — we're honest about that. Every dollar goes to the building, the floors, and the teachers who turn an empty room into a stage. Give what you can; a dollar counts."
       />
 
       <section className="relative overflow-hidden bg-off-white py-20 sm:py-28">
