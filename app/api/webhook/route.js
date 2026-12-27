@@ -1,182 +1,130 @@
-import { NextResponse } from 'next/server';
-import { Composio } from '@composio/core';
-const composio = new Composio({
-apiKey: process.env.COMPOSIO_API_KEY,
-});
-const CONNECTED_ACCOUNT_ID = process.env.SALESFORCE_CONNECTED_ACCOUNT_ID;
-// Helper function to split full name
-function splitFullName(fullName) {
-if (!fullName) return { firstName: 'Unknown', lastName: 'Unknown' };
-const parts = fullName.trim().split(' ');
-if (parts.length === 1) {
-return { firstName: parts[0], lastName: 'Unknown' };
-}
-return { firstName: parts[0], lastName: parts.slice(1).join(' ') };
-}
-export async function POST(request) {
-try {
-// --- HANDLE BOTH JSON AND FORM DATA ---
-const contentType = request.headers.get('content-type') || '';
-let formData = {};
+import { NextResponse } from 'next/server'
+import { Composio } from '@composio/core'
 
-if (contentType.includes('application/json')) {
-  formData = await request.json();
-} else if (contentType.includes('application/x-www-form-urlencoded') || contentType.includes('multipart/form-data')) {
-  const rawData = await request.formData();
-  formData = Object.fromEntries(rawData.entries());
-} else {
-  // Fallback: try to parse as JSON anyway
-  try {
-    formData = await request.json();
-  } catch {
-    return NextResponse.json(
-      { error: 'Unsupported content type. Use JSON or form data.' },
-      { status: 400 }
-    );
+/**
+ * Saves website form submissions to Salesforce through Composio: finds or
+ * creates a contact by email, then attaches a note listing everything submitted.
+ *
+ * Required environment variables:
+ *   COMPOSIO_API_KEY
+ *   SALESFORCE_CONNECTED_ACCOUNT_ID
+ * Optional:
+ *   COMPOSIO_USER_ID  The Composio user that owns the connected account.
+ *
+ * Responds { ok: true } only once the submission is saved, so the forms can
+ * tell visitors when it was not.
+ */
+const MAX_FIELDS = 30
+const MAX_LENGTH = 5000
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+
+const fail = (error, status) => NextResponse.json({ ok: false, error }, { status })
+
+const normalize = (key) => key.toLowerCase().replace(/[^a-z0-9]/g, '')
+
+/** Run a Composio tool, matching our argument names to the tool's own schema. */
+async function run(composio, slug, values) {
+  const tool = await composio.tools.getRawComposioToolBySlug(slug)
+  const args = {}
+  for (const name of Object.keys(tool.inputParameters?.properties ?? {})) {
+    const value = values[normalize(name)]
+    if (value) args[name] = value
   }
+  const missing = (tool.inputParameters?.required ?? []).filter((name) => !(name in args))
+  if (missing.length) throw new Error(`${slug} needs: ${missing.join(', ')}`)
+
+  const result = await composio.tools.execute(slug, {
+    connectedAccountId: process.env.SALESFORCE_CONNECTED_ACCOUNT_ID,
+    userId: process.env.COMPOSIO_USER_ID,
+    version: tool.version,
+    arguments: args,
+  })
+  if (!result.successful) throw new Error(`${slug} failed: ${result.error}`)
+  return result.data
 }
 
-// --- REST OF YOUR CODE (unchanged from the previous version) ---
-const referer = request.headers.get('referer') || 'Unknown';
-
-let formType = 'General Webform';
-if (referer.includes('/programs')) formType = 'Programs / Classes Enrollment';
-else if (referer.includes('/contact')) formType = 'Contact Page';
-else if (referer.includes('/board')) formType = 'Board Application';
-else if (referer.includes('/tickets')) formType = 'Legacy Tickets (Waitlist)';
-else if (referer.includes('lolalouiscapas.org')) formType = 'Footer Newsletter / Main Site';
-
-let firstName, lastName, email, mailingStreet, postalCode;
-
-if (formData.first_name) {
-  firstName = formData.first_name;
-  lastName = formData.last_name || 'Unknown';
-} else if (formData.full_name) {
-  const parsed = splitFullName(formData.full_name);
-  firstName = parsed.firstName;
-  lastName = parsed.lastName;
-} else if (formData.your_name) {
-  const parsed = splitFullName(formData.your_name);
-  firstName = parsed.firstName;
-  lastName = parsed.lastName;
-} else {
-  firstName = 'Unknown';
-  lastName = 'Unknown';
+/** Every object nested anywhere in a tool response. */
+function objectsIn(value) {
+  if (!value || typeof value !== 'object') return []
+  const nested = Object.values(value).flatMap(objectsIn)
+  return Array.isArray(value) ? nested : [value, ...nested]
 }
 
-email = formData.email || '';
-mailingStreet = formData.address || '';
-postalCode = formData.zip_code || '';
+/** Salesforce contact IDs always start with 003. */
+const contactId = (record) =>
+  [record.Id, record.id].find((id) => typeof id === 'string' && id.startsWith('003'))
 
-const noteFields = {
-  'First Name': firstName,
-  'Last Name': lastName,
-  'Email': email,
-  'Address': mailingStreet,
-  'Zip Code': postalCode,
-  'Who is this for?': formData['who_is_this_for?'] || '',
-  'Class of Interest': formData.class_of_interest || '',
-  'Anything we should know?': formData['anything_we_should_know?'] || '',
-  'What is this about?': formData['what’s_this_about?'] || '',
-  'Your Message': formData.your_message || '',
-  'Area of Interest': formData.area_of_interest || '',
-  'Expected Party Size': formData.expected_party_size || '',
-};
+export async function POST(request) {
+  let body
+  try {
+    body = await request.json()
+  } catch {
+    return fail('Invalid request.', 400)
+  }
+  if (!body || typeof body !== 'object' || Array.isArray(body)) return fail('Invalid request.', 400)
 
-const cleanNote = Object.entries(noteFields)
-  .filter(([key, value]) => value && value !== 'Unknown')
-  .map(([key, value]) => `${key}: ${value}`)
-  .join('\n');
+  // Hidden field that people never see; bots fill it in.
+  if (body._hp) return NextResponse.json({ ok: true })
 
-if (!email) {
-  return NextResponse.json(
-    { error: 'Email is required to create/update a contact' },
-    { status: 400 }
-  );
-}
+  const fields = Object.fromEntries(
+    Object.entries(body)
+      .filter(([key, value]) => key !== '_hp' && typeof value === 'string' && value.trim())
+      .slice(0, MAX_FIELDS)
+      .map(([key, value]) => [key.slice(0, 100), value.trim().slice(0, MAX_LENGTH)]),
+  )
+  const { formName = 'Website form', ...answers } = fields
+  const email = answers.email || ''
+  if (!EMAIL_RE.test(email)) return fail('Please enter a valid email address.', 400)
 
-let contactId;
-let isNewContact = false;
+  if (!process.env.COMPOSIO_API_KEY || !process.env.SALESFORCE_CONNECTED_ACCOUNT_ID) {
+    console.error('Form not saved: COMPOSIO_API_KEY or SALESFORCE_CONNECTED_ACCOUNT_ID is not set.')
+    return fail('This form is not available right now.', 503)
+  }
 
-// --- COMPOSIO ACTIONS (FIX: Check exact action names!) ---
-// ⚠️ IMPORTANT: The action names below must match EXACTLY what Composio calls them.
-// Go to Composio dashboard > Apps > Salesforce > Actions to verify.
-const SEARCH_ACTION = 'SALESFORCE_SEARCH_CONTACT';
-const CREATE_ACTION = 'SALESFORCE_CREATE_CONTACT';
-const UPDATE_ACTION = 'SALESFORCE_UPDATE_CONTACT';
-const NOTE_ACTION = 'SALESFORCE_CREATE_NOTE';
+  const [first, ...rest] = (answers.name || '').split(/\s+/)
+  const firstName = answers.firstName || first || ''
+  // Salesforce requires a last name.
+  const lastName = answers.lastName || rest.join(' ') || 'Unknown'
 
-const searchResult = await composio.actions.execute({
-  connectedAccountId: CONNECTED_ACCOUNT_ID,
-  action: SEARCH_ACTION,
-  input: { searchTerm: email },
-});
+  try {
+    const composio = new Composio({ apiKey: process.env.COMPOSIO_API_KEY, allowTracking: false })
 
-if (searchResult.data && searchResult.data.length > 0) {
-  const existing = searchResult.data[0];
-  contactId = existing.Id;
-  isNewContact = false;
+    // Search is a partial match, so only accept a contact with this exact email.
+    const found = await run(composio, 'SALESFORCE_SEARCH_CONTACTS', { email })
+    const existing = objectsIn(found).find(
+      (record) =>
+        contactId(record) &&
+        String(record.Email ?? record.email ?? '').toLowerCase() === email.toLowerCase(),
+    )
 
-  await composio.actions.execute({
-    connectedAccountId: CONNECTED_ACCOUNT_ID,
-    action: UPDATE_ACTION,
-    input: {
-      Id: contactId,
-      FirstName: firstName,
-      LastName: lastName,
-      Email: email,
-      MailingStreet: mailingStreet || existing.MailingStreet,
-      MailingPostalCode: postalCode || existing.MailingPostalCode,
-    },
-  });
-} else {
-  isNewContact = true;
-  const createResult = await composio.actions.execute({
-    connectedAccountId: CONNECTED_ACCOUNT_ID,
-    action: CREATE_ACTION,
-    input: {
-      FirstName: firstName,
-      LastName: lastName,
-      Email: email,
-      MailingStreet: mailingStreet,
-      MailingPostalCode: postalCode,
-    },
-  });
-  contactId = createResult.data.id;
-}
+    // Existing contacts are left as they are: this form is public, so it must
+    // not be able to overwrite CRM records. New details go in the note.
+    let id = existing && contactId(existing)
+    if (!id) {
+      const created = await run(composio, 'SALESFORCE_CREATE_CONTACT', {
+        firstname: firstName,
+        lastname: lastName,
+        email,
+        phone: answers.phone,
+        mailingpostalcode: answers.zip,
+      })
+      id = objectsIn(created).map(contactId).find(Boolean)
+      if (!id) throw new Error('Contact was created but no ID came back.')
+    }
 
-const noteTitle = `Webform: ${formType}`;
-const noteBody = `
-  Form Source: ${referer}
-  Form Type: ${formType}
-  Timestamp: ${new Date().toISOString()}
-  Action: ${isNewContact ? 'New Contact Created' : 'Existing Contact Updated'}
-  ----------------------------------------
-  ${cleanNote}
-`;
+    const note = Object.entries(answers)
+      .map(([key, value]) => `${key}: ${value}`)
+      .join('\n')
+    await run(composio, 'SALESFORCE_CREATE_NOTE', {
+      parentid: id,
+      title: `Webform: ${formName}`.slice(0, 80),
+      body: note,
+      content: note,
+    })
 
-await composio.actions.execute({
-  connectedAccountId: CONNECTED_ACCOUNT_ID,
-  action: NOTE_ACTION,
-  input: {
-    ParentId: contactId,
-    Title: noteTitle,
-    Body: noteBody.trim(),
-  },
-});
-
-return NextResponse.json({
-  success: true,
-  message: isNewContact ? 'New contact created with note' : 'Existing contact updated with note',
-  contactId: contactId,
-  formType: formType,
-});
-
-} catch (error) {
-console.error('Salesforce webhook error:', error);
-return NextResponse.json(
-{ error: error.message || 'Internal Server Error' },
-{ status: 500 }
-);
-}
+    return NextResponse.json({ ok: true })
+  } catch (error) {
+    console.error('Form not saved to Salesforce:', error)
+    return fail('Your message could not be sent.', 502)
+  }
 }

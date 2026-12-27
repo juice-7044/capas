@@ -1,9 +1,8 @@
 'use client'
 
 import { useState, type FormEvent } from 'react'
-
-// Legacy-site webhook endpoint (Action URL).
-const WEBHOOK_URL = 'https://legacy.lolalouiscapas.org/api/webhook'
+import { Honeypot } from '@/components/honeypot'
+import { SUBMIT_ERROR, submitForm } from '@/lib/submit-form'
 
 type Status = 'idle' | 'submitting' | 'success' | 'error'
 
@@ -16,29 +15,22 @@ export function WaitlistForm() {
     const form = e.currentTarget
     const data = new FormData(form)
     const payload = {
-      formType: 'legacy-waitlist',
       name: String(data.get('name') || ''),
       email: String(data.get('email') || ''),
       partySize: String(data.get('partySize') || ''),
       message: String(data.get('message') || ''),
+      _hp: String(data.get('_hp') || ''),
     }
 
     setStatus('submitting')
     setMessage('')
-    try {
-      const res = await fetch(WEBHOOK_URL, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload),
-      })
-      const json = await res.json()
-      if (!res.ok || !json.ok) throw new Error(json.error || 'Something went wrong.')
+    if (await submitForm("The Children's Legacy waitlist", payload)) {
       setStatus('success')
       setMessage("You're on the list. We'll be in touch as soon as dates are announced.")
       form.reset()
-    } catch (err) {
+    } else {
       setStatus('error')
-      setMessage(err instanceof Error ? err.message : 'Something went wrong. Please try again.')
+      setMessage(SUBMIT_ERROR)
     }
   }
 
@@ -53,6 +45,7 @@ export function WaitlistForm() {
 
   return (
     <form onSubmit={onSubmit} className="space-y-5">
+      <Honeypot />
       <div className="grid gap-5 sm:grid-cols-2">
         <label className="block">
           <span className="text-sm text-[#f5f0e8]/85">Full name</span>

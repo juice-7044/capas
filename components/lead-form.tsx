@@ -1,10 +1,10 @@
 'use client'
 
 import { useState, type ReactNode } from 'react'
+import { usePathname } from 'next/navigation'
 import { CheckCircle2 } from 'lucide-react'
-
-// Main-site webhook endpoint (Action URL).
-const WEBHOOK_URL = 'https://lolalouiscapas.org/api/webhook'
+import { Honeypot } from '@/components/honeypot'
+import { SUBMIT_ERROR, submitForm } from '@/lib/submit-form'
 
 export type Field = {
   name: string
@@ -31,25 +31,17 @@ export function LeadForm({
   note?: ReactNode
   variant?: 'green' | 'purple'
 }) {
-  const [submitted, setSubmitted] = useState(false)
+  const pathname = usePathname()
+  const [status, setStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle')
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault()
-    const data = new FormData(e.currentTarget)
-    const payload = Object.fromEntries(data.entries())
-    try {
-      await fetch(WEBHOOK_URL, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload),
-      })
-    } catch {
-      // Non-blocking: still confirm receipt in the UI.
-    }
-    setSubmitted(true)
+    const fields = Object.fromEntries(new FormData(e.currentTarget).entries())
+    setStatus('submitting')
+    setStatus((await submitForm(pathname, fields)) ? 'success' : 'error')
   }
 
-  if (submitted) {
+  if (status === 'success') {
     return (
       <div className="flex flex-col items-start gap-4 rounded-2xl border border-border bg-card p-8">
         <CheckCircle2 className="h-8 w-8 text-primary" />
@@ -65,8 +57,8 @@ export function LeadForm({
     <form
       onSubmit={handleSubmit}
       className="rounded-2xl border border-border bg-card p-6 sm:p-8"
-      noValidate
     >
+      <Honeypot />
       <div className="grid gap-5 sm:grid-cols-2">
         {fields.map((f) => (
           <div key={f.name} className={f.full || f.type === 'textarea' ? 'sm:col-span-2' : ''}>
@@ -119,11 +111,18 @@ export function LeadForm({
 
       {note && <div className="mt-5 text-sm leading-relaxed text-muted-foreground">{note}</div>}
 
+      {status === 'error' && (
+        <p role="alert" className="mt-5 text-sm font-medium text-destructive">
+          {SUBMIT_ERROR}
+        </p>
+      )}
+
       <button
         type="submit"
+        disabled={status === 'submitting'}
         className={`${btnClass} mt-6 w-full rounded-full py-3.5 text-base font-semibold transition-transform hover:scale-[1.01] sm:w-auto sm:px-10`}
       >
-        {submitLabel}
+        {status === 'submitting' ? 'Sending\u2026' : submitLabel}
       </button>
     </form>
   )
