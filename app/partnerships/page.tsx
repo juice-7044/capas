@@ -68,7 +68,7 @@ export default function PartnershipsPage() {
                     'Chair Holder ($5,000)',
                     'Door Opener ($25,000)',
                     'Stage Builder ($100,000)',
-                    'Legacy Producer ($500,000+)',
+                    'Legacy Producer ($250,000+)',
                     'Not sure yet',
                   ],
                 },

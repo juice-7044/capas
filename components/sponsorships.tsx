@@ -125,16 +125,6 @@ export function Sponsorships() {
             </Reveal>
           ))}
         </div>
-
-        <Reveal delay={120} className="mx-auto mt-14 max-w-3xl text-center">
-          <blockquote className="font-display text-xl leading-relaxed text-balance text-foreground sm:text-2xl">
-            &ldquo;We didn&apos;t want to sponsor a finished thing. We wanted to help build it from
-            an empty room.&rdquo;
-          </blockquote>
-          <p className="font-label mt-4 text-[0.65rem] text-muted-foreground">
-            &mdash; An early partner
-          </p>
-        </Reveal>
       </div>
     </section>
   )

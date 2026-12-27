@@ -1,47 +1,14 @@
 'use client'
 
-import { useMemo, useState } from 'react'
+import { useState } from 'react'
 import { Reveal } from '@/components/reveal'
 import { cn } from '@/lib/utils'
 import { zeffyDonate } from '@/lib/site'
-import { Search } from 'lucide-react'
 
 const AMOUNTS = [1, 5, 25, 100]
 
-const DONORS = [
-  { name: 'The Reyes Family', city: 'Tremont · 10457', amount: 1 },
-  { name: 'Marcus', city: 'Wakefield · 10466', amount: 25 },
-  { name: 'The Okafor Family', city: 'Fordham · 10458', amount: 100 },
-  { name: 'Yaritza', city: 'Pelham Parkway · 10462', amount: 5 },
-  { name: 'Mr. Persaud', city: 'Co-op City · 10475', amount: 1 },
-  { name: 'Priya', city: 'Norwood · 10467', amount: 50 },
-  { name: 'Sam & Jo', city: 'Bedford Park · 10468', amount: 10 },
-  { name: 'Rosa', city: 'Mott Haven · 10454', amount: 1 },
-  { name: 'The Lin Family', city: 'Morris Park · 10461', amount: 250 },
-  { name: 'Elijah', city: 'Soundview · 10473', amount: 1 },
-  { name: 'Besnik', city: 'Belmont · 10458', amount: 20 },
-  { name: 'Anonymous', city: 'Highbridge · 10452', amount: 5 },
-]
-
-type Filter = 'all' | 'founders' | 'grand'
-
 export function Community() {
   const [amount, setAmount] = useState<number>(1)
-  const [query, setQuery] = useState('')
-  const [filter, setFilter] = useState<Filter>('all')
-
-  const visible = useMemo(() => {
-    return DONORS.filter((d) => {
-      const q = query.trim().toLowerCase()
-      const matchesQuery =
-        !q || d.name.toLowerCase().includes(q) || d.city.toLowerCase().includes(q)
-      const matchesFilter =
-        filter === 'all' ||
-        (filter === 'founders' && d.amount <= 5) ||
-        (filter === 'grand' && d.amount >= 100)
-      return matchesQuery && matchesFilter
-    })
-  }, [query, filter])
 
   return (
     <section id="community" className="relative bg-off-white py-28 sm:py-36">
@@ -111,79 +78,15 @@ export function Community() {
             </p>
           </Reveal>
 
-          {/* Donor wall */}
-          <Reveal delay={120}>
-            <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-              <h3 className="font-display text-lg font-semibold text-foreground">
-                The founding wall
-              </h3>
-              <span className="font-label text-[0.6rem] text-muted-foreground">
-                Updates live · pulses on each new gift
-              </span>
-            </div>
-
-            {/* Search + filter */}
-            <div className="mb-4 flex flex-col gap-3 sm:flex-row">
-              <label className="flex flex-1 items-center gap-2 rounded-full border border-border bg-card px-4 focus-within:border-primary">
-                <Search className="h-4 w-4 text-muted-foreground" />
-                <span className="sr-only">Search founding donors</span>
-                <input
-                  value={query}
-                  onChange={(e) => setQuery(e.target.value)}
-                  placeholder="Search by name or neighborhood"
-                  className="w-full bg-transparent py-2.5 text-sm text-foreground outline-none placeholder:text-muted-foreground"
-                />
-              </label>
-              <div className="flex gap-2">
-                {(
-                  [
-                    ['all', 'All'],
-                    ['founders', '$1–$5'],
-                    ['grand', '$100+'],
-                  ] as [Filter, string][]
-                ).map(([key, label]) => (
-                  <button
-                    key={key}
-                    type="button"
-                    onClick={() => setFilter(key)}
-                    className={cn(
-                      'rounded-full border px-4 py-2 text-xs font-semibold transition-colors',
-                      filter === key
-                        ? 'border-primary bg-primary text-primary-foreground'
-                        : 'border-border text-muted-foreground hover:border-primary/50',
-                    )}
-                  >
-                    {label}
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            {visible.length === 0 ? (
-              <p className="rounded-xl border border-border bg-card px-4 py-8 text-center text-sm text-muted-foreground">
-                No founding donors match that yet. Be the first from your block.
-              </p>
-            ) : (
-              <ul className="grid gap-3 sm:grid-cols-2">
-                {visible.map((d, i) => (
-                  <li
-                    key={`${d.name}-${i}`}
-                    className="animate-rise flex items-center gap-3 rounded-xl border border-border bg-card px-4 py-3"
-                  >
-                    <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary/15 font-display text-sm font-semibold text-primary">
-                      {d.name.charAt(0)}
-                    </span>
-                    <div className="min-w-0 flex-1">
-                      <p className="truncate text-sm font-medium text-foreground">{d.name}</p>
-                      <p className="truncate text-xs text-muted-foreground">{d.city}</p>
-                    </div>
-                    <span className="font-display text-sm font-semibold text-primary">
-                      ${d.amount}
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            )}
+          {/* Donor wall: list real donors here, with their permission. */}
+          <Reveal delay={120} className="rounded-2xl border border-border bg-card p-8">
+            <h3 className="font-display text-2xl font-semibold text-foreground">
+              The founding wall
+            </h3>
+            <p className="mt-3 leading-relaxed text-muted-foreground">
+              This space is reserved for the people who help us reopen. We&apos;ll share founding
+              donors&apos; names here, with their permission.
+            </p>
           </Reveal>
         </div>
       </div>

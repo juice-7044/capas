@@ -1,11 +1,8 @@
 'use client'
 
-import { useEffect, useRef, useState } from 'react'
-import { motion, useReducedMotion } from 'framer-motion'
 import { Reveal } from '@/components/reveal'
 
 const GOAL = 250000
-const RAISED = 96500
 
 const PHASES = [
   {
@@ -32,21 +29,6 @@ const PHASES = [
 ]
 
 export function Roadmap() {
-  const reduce = useReducedMotion()
-  const ref = useRef<HTMLDivElement>(null)
-  const [inView, setInView] = useState(false)
-  const pct = Math.round((RAISED / GOAL) * 100)
-
-  useEffect(() => {
-    const el = ref.current
-    if (!el) return
-    const obs = new IntersectionObserver(([e]) => e.isIntersecting && setInView(true), {
-      threshold: 0.4,
-    })
-    obs.observe(el)
-    return () => obs.disconnect()
-  }, [])
-
   return (
     <section id="roadmap" className="relative overflow-hidden bg-off-white py-28 sm:py-36">
       <div className="mx-auto max-w-5xl px-6">
@@ -57,27 +39,12 @@ export function Roadmap() {
           </h2>
         </Reveal>
 
-        {/* Live progress bar */}
-        <div ref={ref} className="mt-12 rounded-2xl border border-border bg-card p-8">
-          <div className="flex flex-wrap items-baseline justify-between gap-2">
-            <p className="font-display text-2xl font-semibold text-foreground sm:text-3xl">
-              We&apos;re <span className="text-gradient-green">{inView ? pct : 0}%</span> to opening
-              the doors
-            </p>
-            <p className="font-label text-[0.65rem] text-muted-foreground">
-              ${RAISED.toLocaleString()} of ${GOAL.toLocaleString()}
-            </p>
-          </div>
-          <div className="mt-5 h-3 w-full overflow-hidden rounded-full bg-muted">
-            <motion.div
-              className="h-full rounded-full bg-gradient-to-r from-green-light to-green"
-              initial={{ width: reduce ? `${pct}%` : 0 }}
-              animate={{ width: inView ? `${pct}%` : reduce ? `${pct}%` : 0 }}
-              transition={{ duration: 1.4, ease: [0.22, 1, 0.36, 1] }}
-            />
-          </div>
+        <div className="mt-12 rounded-2xl border border-border bg-card p-8">
+          <p className="font-display text-2xl font-semibold text-foreground sm:text-3xl">
+            Our goal: <span className="text-gradient-green">${GOAL.toLocaleString('en-US')}</span>
+          </p>
           <p className="mt-4 text-sm text-muted-foreground">
-            Live total, updated with every gift. When the bar fills, the doors open.
+            When we reach it, we sign a lease and the doors open.
           </p>
         </div>
 
