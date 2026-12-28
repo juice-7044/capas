@@ -2,8 +2,12 @@ import { NextResponse } from 'next/server'
 import { Composio } from '@composio/core'
 
 /**
- * Saves website form submissions to Salesforce through Composio: finds or
- * creates a contact by email, then attaches a note listing everything submitted.
+ * Saves website form submissions to Salesforce through Composio. People already
+ * in Salesforce (contact or lead, matched by email) get a note listing
+ * everything submitted; anyone new becomes a lead with it in the description.
+ *
+ * New people are leads, not contacts, because creating a contact also creates a
+ * household account, which fails: an installed package requires an email on it.
  *
  * Required environment variables:
  *   COMPOSIO_API_KEY
@@ -40,7 +44,7 @@ async function run(composio, slug, values) {
     arguments: args,
   })
   if (!result.successful) throw new Error(`${slug} failed: ${result.error}`)
-  return result.data
+  return { data: result.data, args }
 }
 
 /** Every object nested anywhere in a tool response. */
@@ -50,9 +54,23 @@ function objectsIn(value) {
   return Array.isArray(value) ? nested : [value, ...nested]
 }
 
-/** Salesforce contact IDs always start with 003. */
-const contactId = (record) =>
-  [record.Id, record.id].find((id) => typeof id === 'string' && id.startsWith('003'))
+/** Salesforce record IDs start with a prefix that identifies the record type. */
+const CONTACT = '003'
+const LEAD = '00Q'
+const idOf = (record, prefix) =>
+  [record.Id, record.id].find((id) => typeof id === 'string' && id.startsWith(prefix))
+
+/** Find a record by email. Search is a partial match, so check for this exact email. */
+async function findByEmail(composio, slug, prefix, email) {
+  const { data } = await run(composio, slug, { email })
+  const match = objectsIn(data).find(
+    (record) =>
+      idOf(record, prefix) &&
+      !record.IsConverted &&
+      String(record.Email ?? record.email ?? '').toLowerCase() === email.toLowerCase(),
+  )
+  return match && idOf(match, prefix)
+}
 
 export async function POST(request) {
   let body
@@ -89,38 +107,40 @@ export async function POST(request) {
   try {
     const composio = new Composio({ apiKey: process.env.COMPOSIO_API_KEY, allowTracking: false })
 
-    // Search is a partial match, so only accept a contact with this exact email.
-    const found = await run(composio, 'SALESFORCE_SEARCH_CONTACTS', { email })
-    const existing = objectsIn(found).find(
-      (record) =>
-        contactId(record) &&
-        String(record.Email ?? record.email ?? '').toLowerCase() === email.toLowerCase(),
-    )
-
-    // Existing contacts are left as they are: this form is public, so it must
-    // not be able to overwrite CRM records. New details go in the note.
-    let id = existing && contactId(existing)
-    if (!id) {
-      const created = await run(composio, 'SALESFORCE_CREATE_CONTACT', {
-        firstname: firstName,
-        lastname: lastName,
-        email,
-        phone: answers.phone,
-        mailingpostalcode: answers.zip,
-      })
-      id = objectsIn(created).map(contactId).find(Boolean)
-      if (!id) throw new Error('Contact was created but no ID came back.')
-    }
-
+    const title = `Webform: ${formName}`.slice(0, 80)
     const note = Object.entries(answers)
       .map(([key, value]) => `${key}: ${value}`)
       .join('\n')
-    await run(composio, 'SALESFORCE_CREATE_NOTE', {
-      parentid: id,
-      title: `Webform: ${formName}`.slice(0, 80),
-      body: note,
-      content: note,
-    })
+
+    // Existing records are left as they are: this form is public, so it must
+    // not be able to overwrite CRM records. New details go in the note.
+    let id =
+      (await findByEmail(composio, 'SALESFORCE_SEARCH_CONTACTS', CONTACT, email)) ||
+      (await findByEmail(composio, 'SALESFORCE_SEARCH_LEADS', LEAD, email))
+
+    if (!id) {
+      const { data, args } = await run(composio, 'SALESFORCE_CREATE_LEAD', {
+        firstname: firstName,
+        lastname: lastName,
+        // Salesforce requires a company; this is its convention for individuals.
+        company: answers.company || '[not provided]',
+        email,
+        phone: answers.phone,
+        postalcode: answers.zip,
+        leadsource: 'Web',
+        description: `${title}\n${note}`,
+      })
+      // The description already holds the message, so no note is needed.
+      if (Object.keys(args).some((name) => normalize(name) === 'description')) {
+        return NextResponse.json({ ok: true })
+      }
+      id = objectsIn(data)
+        .map((record) => idOf(record, LEAD))
+        .find(Boolean)
+      if (!id) throw new Error('Lead was created but no ID came back.')
+    }
+
+    await run(composio, 'SALESFORCE_CREATE_NOTE', { parentid: id, title, body: note, content: note })
 
     return NextResponse.json({ ok: true })
   } catch (error) {

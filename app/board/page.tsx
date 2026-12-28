@@ -6,7 +6,7 @@ import { Reveal } from '@/components/reveal'
 import { Scale, Megaphone, Wallet, Hammer } from 'lucide-react'
 
 export const metadata: Metadata = {
-  title: 'Join the Board | Lola Louis\u2019 Creative & Performing Arts',
+  title: 'Join the Board',
   description:
     'Help govern a reopening Bronx arts institution. We\u2019re seeking founding board members and committee volunteers in finance, law, fundraising, and real estate.',
   alternates: { canonical: '/board' },

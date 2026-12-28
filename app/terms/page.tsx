@@ -5,7 +5,7 @@ import { LegalDoc, type LegalSection } from '@/components/legal-doc'
 import { SITE } from '@/lib/site'
 
 export const metadata: Metadata = {
-  title: 'Terms of Use | CAPAS',
+  title: 'Terms of Use',
   description:
     'The terms that govern your use of the Lola Louis\u2019 Creative & Performing Arts website, including donations, enrollment, and intellectual property.',
   alternates: { canonical: '/terms' },

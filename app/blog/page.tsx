@@ -5,7 +5,7 @@ import { BlogIndex } from '@/components/blog/blog-index'
 import { getAllPosts } from '@/lib/blog'
 
 export const metadata: Metadata = {
-  title: 'Blog · News, Programs & Stories | CAPAS',
+  title: 'Blog: News, Programs & Stories',
   description:
     'News, fundraising updates, program spotlights, and behind-the-scenes stories from Lola Louis\u2019 Creative & Performing Arts in the Bronx.',
   alternates: { canonical: '/blog' },

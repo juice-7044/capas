@@ -9,7 +9,7 @@ export default function LegacyHome() {
       {/* Hero */}
       <section className="relative flex min-h-[92svh] items-center overflow-hidden pt-24">
         <Image
-          src="/images/legacy/tcl-keyart.png"
+          src="/images/legacy/tcl-keyart.webp"
           alt="A Griot storyteller in a golden spotlight on a darkened stage"
           fill
           priority
@@ -94,9 +94,9 @@ export default function LegacyHome() {
         </h2>
         <div className="mt-12 grid gap-5 md:grid-cols-3">
           {[
-            { src: '/images/legacy/still-griot.png', label: 'The Griot' },
-            { src: '/images/legacy/still-visitation.png', label: 'The Visitation' },
-            { src: '/images/legacy/still-demonstration.png', label: 'The Demonstration' },
+            { src: '/images/legacy/still-griot.webp', label: 'The Griot' },
+            { src: '/images/legacy/still-visitation.webp', label: 'The Visitation' },
+            { src: '/images/legacy/still-demonstration.webp', label: 'The Demonstration' },
           ].map((s) => (
             <figure
               key={s.src}

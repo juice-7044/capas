@@ -16,8 +16,8 @@ export function StructuredData() {
       name: SITE.name,
       alternateName: ['CAPAS', "Lola Louis' Creative and Performing Arts, Inc."],
       url: SITE_URL,
-      logo: `${SITE_URL}/images/og-capas.png`,
-      image: `${SITE_URL}/images/og-capas.png`,
+      logo: `${SITE_URL}/images/og-capas.jpg`,
+      image: `${SITE_URL}/images/og-capas.jpg`,
       email: SITE.email,
       description:
         'A 501(c)(3) performing arts nonprofit in the Northeast Bronx, founded by Lola Louis in 1985. CAPAS teaches piano, voice, dance, drama, art, and musical theatre to students of every age — children (ages three and up), adults, seniors, and students with special needs — and is raising funds to stage The Children\u2019s Legacy, a play by Lola Louis, in full.',

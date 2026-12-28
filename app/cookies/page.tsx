@@ -5,7 +5,7 @@ import { LegalDoc, type LegalSection } from '@/components/legal-doc'
 import { SITE } from '@/lib/site'
 
 export const metadata: Metadata = {
-  title: 'Cookie Policy | CAPAS',
+  title: 'Cookie Policy',
   description:
     'The cookies Lola Louis\u2019 Creative & Performing Arts uses, why we use them, and how to manage or decline them \u2014 including Google Analytics.',
   alternates: { canonical: '/cookies' },
