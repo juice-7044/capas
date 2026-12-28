@@ -11,21 +11,14 @@ export const SITE = {
   neighborhood: 'Northeast Bronx',
   country: 'US',
   tagline: 'The chairs are empty. The stage is not.',
-  // The studio's "Fund a Chair" form. Gifts made here are for the studio, not the play.
-  zeffyUrl: 'https://www.zeffy.com/en-US/donation-form/light-up-a-chair',
-  // The play's own Zeffy form. Paste its link here to switch on online giving for the play.
-  playZeffyUrl: '',
+  // The play's Zeffy campaign. The studio's own form is zeffy.com/en-US/donation-form/light-up-a-chair;
+  // gifts made there are for the studio, so don't link the play's buttons to it.
+  playZeffyUrl: 'https://www.zeffy.com/en-US/peer-to-peer/dram-a-thon',
 }
 
-/** Link for a gift to the play: its Zeffy form once there is one, an email until then. */
-export function playGiveUrl(amount: number, monthly: boolean) {
-  const dollars = Math.round(amount)
-  if (SITE.playZeffyUrl) return `${SITE.playZeffyUrl}?amount=${dollars}`
-  const subject = encodeURIComponent("A gift to The Children's Legacy")
-  const body = encodeURIComponent(
-    `I'd like to give $${dollars}${monthly ? ' a month' : ''} to The Children's Legacy. Please tell me how.`,
-  )
-  return `mailto:${SITE.email}?subject=${subject}&body=${body}`
+/** Link to the play's Zeffy campaign, passing along the chosen amount. */
+export function playGiveUrl(amount: number) {
+  return `${SITE.playZeffyUrl}?amount=${Math.round(amount)}`
 }
 
 export const NAV = [
