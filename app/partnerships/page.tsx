@@ -55,7 +55,7 @@ export default function PartnershipsPage() {
             <LeadForm
               formName="partnership-inquiry"
               submitLabel="Request the partnership deck"
-              successMessage="Thank you. Our partnerships lead will reach out within two business days with the deck and a few times to talk."
+              successBody="Our partnerships lead will reach out within two business days with the deck and a few times to talk."
               fields={[
                 { name: 'company', label: 'Company', type: 'text', required: true },
                 { name: 'name', label: 'Your name', type: 'text', required: true },

@@ -71,7 +71,8 @@ export default function ContactPage() {
             <LeadForm
               formName="general-contact"
               submitLabel="Send message"
-              successMessage="Thank you for writing. A real person will get back to you within two business days."
+              successTitle="Thank you for writing."
+              successBody="A real person will get back to you within two business days."
               fields={[
                 { name: 'name', label: 'Your name', type: 'text', required: true },
                 { name: 'email', label: 'Email', type: 'email', required: true },

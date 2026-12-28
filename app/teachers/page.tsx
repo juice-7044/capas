@@ -76,7 +76,8 @@ export default function TeachersPage() {
               <LeadForm
                 formName="teaching-artist"
                 submitLabel="Submit application"
-                successMessage="Thank you for applying. We'll be in touch as we schedule auditions and demo lessons for your discipline."
+                successTitle="Thank you for applying."
+                successBody="We'll be in touch as we schedule auditions and demo lessons for your discipline."
                 fields={[
                   { name: 'name', label: 'Full name', type: 'text', required: true },
                   { name: 'email', label: 'Email', type: 'email', required: true },

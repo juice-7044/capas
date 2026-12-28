@@ -91,7 +91,7 @@ export default function BoardPage() {
               <LeadForm
                 formName="board-interest"
                 submitLabel="Express interest"
-                successMessage="Thank you. A current board member will reach out to talk through where your skills fit best."
+                successBody="A current board member will reach out to talk through where your skills fit best."
                 fields={[
                   { name: 'name', label: 'Full name', type: 'text', required: true },
                   { name: 'email', label: 'Email', type: 'email', required: true },
