@@ -7,7 +7,7 @@ export const PRODUCTION = {
   ageGuidance: 'Recommended for ages 10 and up',
   directedBy: ['Leah DeAbreu-Goodwill', 'Shakira DeAbreu', 'Carolyn \u201CMeckha\u201D Cherry'],
   originalProduction: {
-    label: 'Original off-Broadway production',
+    label: 'Original off-off-Broadway production',
     venue: 'Workshopped at The Wild Project',
     address: '195 E. 3rd Street, New York, NY',
     dates: 'July 25 & 26, 2025',

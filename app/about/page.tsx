@@ -40,11 +40,6 @@ const MILESTONES: Milestone[] = [
     body: 'The work reached one of its highest stages when The Children\u2019s Legacy was performed at the United Nations — a Bronx production carrying its message to a global audience.',
   },
   {
-    year: '2011',
-    title: 'Hurricane Irene takes the space',
-    body: 'Flooding during Hurricane Irene left the program without a home. Undeterred, Lola moved classes back into her own apartment living room so the work would not stop.',
-  },
-  {
     year: '2018',
     title: 'Two thousand alumni',
     body: 'From four-year-olds at the barre to eighty-eight-year-olds at the mic, more than 2,000 Bronx residents had passed through the program — many launched into careers on Broadway, in theater, film, and television.',
@@ -52,7 +47,7 @@ const MILESTONES: Milestone[] = [
   {
     year: '2023',
     title: 'Losing Lola',
-    body: 'Lola Louis passed away in October 2023. Her apartment — the last classroom — had to be given up. The chairs went into storage. The mission did not.',
+    body: 'Lola Louis passed away in October 2023, and CAPAS lost its space that same year. The chairs went into storage. The mission did not.',
   },
   {
     year: '2025',

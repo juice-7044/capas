@@ -112,7 +112,7 @@ export default function FounderPage() {
 
           <Reveal className="space-y-6 text-lg leading-relaxed text-foreground">
             <p>
-              Her play, <em>The Children&apos;s Legacy</em>, was presented off-Broadway, at the
+              Her play, <em>The Children&apos;s Legacy</em>, was presented off-off-Broadway, at the
               Apollo Theatre, at the United Nations, at City Hall, and throughout New York City&apos;s
               public schools &mdash; putting seniors and students on one stage in an evening of
               movement, music, and griot storytelling.

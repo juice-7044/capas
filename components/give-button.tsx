@@ -14,7 +14,7 @@ export function GiveButton({ amount, monthly = false }: { amount: number; monthl
         {monthly ? '/mo' : ''} to the play
       </a>
       <p className="mt-3 text-center text-sm text-muted-foreground">
-        You&apos;ll confirm your amount on our Zeffy page.
+        This opens our Zeffy page. Click &ldquo;I want to donate&rdquo; there to finish your gift.
       </p>
       <p className="mt-3 text-center text-xs text-muted-foreground">
         501(c)(3) · tax-deductible to the extent the law allows · secure checkout via Zeffy
