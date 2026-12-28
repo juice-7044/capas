@@ -1,4 +1,4 @@
-import { NextResponse } from 'next/server'
+import { after, NextResponse } from 'next/server'
 import { Composio } from '@composio/core'
 
 /**
@@ -14,6 +14,7 @@ import { Composio } from '@composio/core'
  *   SALESFORCE_CONNECTED_ACCOUNT_ID
  * Optional:
  *   COMPOSIO_USER_ID  The Composio user that owns the connected account.
+ *   LEAD_ALERT_EMAIL  Who to email about each saved submission. No alert if unset.
  *
  * Responds { ok: true } only once the submission is saved, so the forms can
  * tell visitors when it was not.
@@ -34,6 +35,11 @@ async function run(composio, slug, values) {
     const value = values[normalize(name)]
     if (value) args[name] = value
   }
+  return { data: await execute(composio, tool, args), args }
+}
+
+async function execute(composio, tool, args) {
+  const { slug } = tool
   const missing = (tool.inputParameters?.required ?? []).filter((name) => !(name in args))
   if (missing.length) throw new Error(`${slug} needs: ${missing.join(', ')}`)
 
@@ -44,7 +50,56 @@ async function run(composio, slug, values) {
     arguments: args,
   })
   if (!result.successful) throw new Error(`${slug} failed: ${result.error}`)
-  return { data: result.data, args }
+  return result.data
+}
+
+/** Names the email tool may use for each part, most specific first. */
+const EMAIL_FIELDS = {
+  to: ['recipientaddresses', 'toaddresses', 'emailaddresses', 'recipientemails', 'toemails', 'recipients', 'toaddress', 'recipientaddress', 'recipientemail', 'toemail', 'emailaddress', 'to', 'recipient'],
+  subject: ['emailsubject', 'subject'],
+  text: ['emailbody', 'body', 'textbody', 'plaintextbody', 'message', 'content'],
+}
+
+/** Send an email from the connected Salesforce account. */
+async function sendEmail(composio, message) {
+  const tool = await composio.tools.getRawComposioToolBySlug('SALESFORCE_SEND_EMAIL')
+  const properties = tool.inputParameters?.properties ?? {}
+  const args = {}
+  for (const [part, candidates] of Object.entries(EMAIL_FIELDS)) {
+    const name = candidates
+      .map((candidate) => Object.keys(properties).find((key) => normalize(key) === candidate))
+      .find(Boolean)
+    if (!name) {
+      throw new Error(`${tool.slug} has no "${part}" field, only: ${Object.keys(properties).join(', ')}`)
+    }
+    const { type, anyOf = [] } = properties[name]
+    const isList = type === 'array' || (!type && anyOf.some((option) => option.type === 'array'))
+    args[name] = isList ? [message[part]] : message[part]
+  }
+  await execute(composio, tool, args)
+}
+
+/** Email staff once the visitor has their answer. A failure here never fails the form. */
+function alertStaff(composio, { isNew, name, formName, note }) {
+  const to = process.env.LEAD_ALERT_EMAIL
+  if (!to) return
+  const who = name.replace(/\s+/g, ' ').slice(0, 80)
+  after(async () => {
+    try {
+      await sendEmail(composio, {
+        to,
+        subject: isNew ? `New website lead: ${who}` : `New website message: ${who}`,
+        text: [
+          isNew
+            ? 'Someone new filled out a form on the website. They are saved in Salesforce under Leads.'
+            : 'Someone already in Salesforce filled out a form on the website. Their message is a note on their record.',
+          `Form: ${formName}\n${note}`,
+        ].join('\n\n'),
+      })
+    } catch (error) {
+      console.error('Lead alert not sent:', error)
+    }
+  })
 }
 
 /** Every object nested anywhere in a tool response. */
@@ -118,6 +173,13 @@ export async function POST(request) {
       (await findByEmail(composio, 'SALESFORCE_SEARCH_CONTACTS', CONTACT, email)) ||
       (await findByEmail(composio, 'SALESFORCE_SEARCH_LEADS', LEAD, email))
 
+    const alert = {
+      isNew: !id,
+      name: [firstName, answers.lastName || rest.join(' ')].filter(Boolean).join(' ') || email,
+      formName,
+      note,
+    }
+
     if (!id) {
       const { data, args } = await run(composio, 'SALESFORCE_CREATE_LEAD', {
         firstname: firstName,
@@ -132,6 +194,7 @@ export async function POST(request) {
       })
       // The description already holds the message, so no note is needed.
       if (Object.keys(args).some((name) => normalize(name) === 'description')) {
+        alertStaff(composio, alert)
         return NextResponse.json({ ok: true })
       }
       id = objectsIn(data)
@@ -142,6 +205,7 @@ export async function POST(request) {
 
     await run(composio, 'SALESFORCE_CREATE_NOTE', { parentid: id, title, body: note, content: note })
 
+    alertStaff(composio, alert)
     return NextResponse.json({ ok: true })
   } catch (error) {
     console.error('Form not saved to Salesforce:', error)
