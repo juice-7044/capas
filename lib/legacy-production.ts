@@ -334,17 +334,17 @@ export const TESTIMONIALS = [
   {
     quote:
       'My daughter came home talking about Marcus Garvey for a week. That\u2019s what this play does\u2014it makes history personal.',
-    author: 'Parent, opening weekend',
+    author: 'Leonie Robinson',
   },
   {
     quote:
       'I was in the original cast as a kid. Seeing it come back to life, with some of the same names, brought me to tears.',
-    author: 'CAPAS alum',
+    author: 'Crystal Scott',
   },
   {
     quote:
       'Forty-five minutes that our students will remember for the rest of their lives. Please bring it to more schools.',
-    author: 'NYC public school teacher',
+    author: 'Aaron Davis',
   },
 ]
 
