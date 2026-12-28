@@ -1,5 +1,6 @@
 import { after, NextResponse } from 'next/server'
 import { Composio } from '@composio/core'
+import { TEXT_CONSENT } from '@/lib/text-consent'
 
 /**
  * Saves website form submissions to Salesforce through Composio. People already
@@ -146,8 +147,17 @@ export async function POST(request) {
       .map(([key, value]) => [key.slice(0, 100), value.trim().slice(0, MAX_LENGTH)]),
   )
   const { formName = 'Website form', ...answers } = fields
+  // Record the exact wording and time, as proof of consent to receive texts.
+  if (answers.textConsent) {
+    answers.textConsent = `Agreed on ${new Date().toISOString()} to: ${TEXT_CONSENT}`
+  }
   const email = answers.email || ''
   if (!EMAIL_RE.test(email)) return fail('Please enter a valid email address.', 400)
+
+  // Previews have no Salesforce settings. Accept without saving, so the forms can be tried out.
+  if (process.env.VERCEL_ENV === 'preview' && !process.env.COMPOSIO_API_KEY) {
+    return NextResponse.json({ ok: true })
+  }
 
   if (!process.env.COMPOSIO_API_KEY || !process.env.SALESFORCE_CONNECTED_ACCOUNT_ID) {
     console.error('Form not saved: COMPOSIO_API_KEY or SALESFORCE_CONNECTED_ACCOUNT_ID is not set.')

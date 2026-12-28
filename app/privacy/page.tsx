@@ -80,6 +80,7 @@ const SECTIONS: LegalSection[] = [
     bullets: [
       'Donation records are retained for a minimum of seven years to meet IRS and nonprofit accounting requirements.',
       'Newsletter and contact details are kept until you unsubscribe or ask us to delete them.',
+      'If you opt in to text messages, we keep your mobile number and a record of your consent. We do not sell them or share them for anyone else\u2019s marketing.',
       'Enrollment and waitlist information is kept until classes reopen and enrollment is complete, or until you ask us to remove it.',
       'Aggregate analytics data is retained according to our Google Analytics settings (no more than 14 months for user-level data) and cannot be traced back to you.',
     ],
@@ -91,6 +92,7 @@ const SECTIONS: LegalSection[] = [
     ],
     bullets: [
       'Unsubscribe from our newsletter using the link in any email.',
+      'Stop text messages at any time by replying STOP.',
       'Opt out of Google Analytics using the browser add-on linked above, or by declining analytics cookies.',
       'Request a copy of the personal information we hold about you.',
       'Ask us to correct information that is inaccurate or out of date.',
