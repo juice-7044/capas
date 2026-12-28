@@ -2,28 +2,23 @@
 
 import { Reveal } from '@/components/reveal'
 
-const GOAL = 250000
-
 const PHASES = [
   {
     phase: 'Now',
-    status: 'Fundraising',
-    title: 'An empty room and a promise',
-    body: 'No space, no classes\u2014just a plan and the neighbors who believe in it. Every dollar goes toward first, last, and a security deposit on a real Bronx studio.',
+    title: 'Raising $261,000',
+    body: 'We\u2019re raising the money to stage the full play and choosing a theater and dates.',
     active: true,
   },
   {
-    phase: 'Soon',
-    status: 'At $250K',
-    title: 'Doors open · 200 students',
-    body: 'A leased space with insured floors, a working piano, and a full evening and weekend schedule. Two hundred neighbors take their first free class.',
+    phase: 'Next',
+    title: 'Opening night',
+    body: 'Six weeks of rehearsal, six planned shows, and daytime performances for students.',
     active: false,
   },
   {
-    phase: 'Forever',
-    status: 'The long game',
-    title: 'A permanent conservatory',
-    body: 'A theatre, a recording studio, and a community gallery the Bronx owns outright\u2014so no one can take the stage away again.',
+    phase: 'After the play',
+    title: 'A studio in the Bronx',
+    body: 'We still plan to open a permanent studio with free classes. That campaign follows the play.',
     active: false,
   },
 ]
@@ -33,20 +28,11 @@ export function Roadmap() {
     <section id="roadmap" className="relative overflow-hidden bg-off-white py-28 sm:py-36">
       <div className="mx-auto max-w-5xl px-6">
         <Reveal className="max-w-2xl">
-          <p className="font-label text-[0.7rem] text-primary md:text-xs">The road to reopening</p>
+          <p className="font-label text-[0.7rem] text-primary md:text-xs">The road ahead</p>
           <h2 className="mt-5 text-balance font-display text-3xl font-semibold tracking-tight text-foreground sm:text-5xl">
-            We don&apos;t have a studio yet. That&apos;s exactly why we need you.
+            First the play. Then a home of our own.
           </h2>
         </Reveal>
-
-        <div className="mt-12 rounded-2xl border border-border bg-card p-8">
-          <p className="font-display text-2xl font-semibold text-foreground sm:text-3xl">
-            Our goal: <span className="text-gradient-green">${GOAL.toLocaleString('en-US')}</span>
-          </p>
-          <p className="mt-4 text-sm text-muted-foreground">
-            When we reach it, we sign a lease and the doors open.
-          </p>
-        </div>
 
         {/* Vertical timeline */}
         <ol className="relative mt-16 border-l border-border pl-8">
@@ -61,12 +47,7 @@ export function Roadmap() {
                   <span className="h-2 w-2 animate-ping rounded-full bg-primary-foreground" />
                 )}
               </span>
-              <div className="flex items-baseline gap-3">
-                <span className="font-display text-2xl font-semibold text-primary">{p.phase}</span>
-                <span className="rounded-full bg-primary/10 px-3 py-1 text-xs font-semibold text-primary">
-                  {p.status}
-                </span>
-              </div>
+              <p className="font-display text-2xl font-semibold text-primary">{p.phase}</p>
               <h3 className="mt-4 font-display text-xl font-semibold text-foreground">{p.title}</h3>
               <p className="mt-3 max-w-xl text-[15px] leading-relaxed text-muted-foreground">
                 {p.body}

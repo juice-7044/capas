@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { SiteHeader } from '@/components/site-header'
 import { Hero } from '@/components/hero'
+import { PlayIntro } from '@/components/play-intro'
 import { Mission } from '@/components/mission'
 import { Impact } from '@/components/impact'
 import { Roadmap } from '@/components/roadmap'
@@ -21,12 +22,13 @@ export default function Home() {
       <SiteHeader />
       <main>
         <Hero />
-        <Mission />
+        <PlayIntro />
         <Impact />
         <Roadmap />
-        <Classes />
         <Sponsorships />
         <Community />
+        <Mission />
+        <Classes />
       </main>
       <SiteFooter />
     </div>

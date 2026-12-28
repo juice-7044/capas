@@ -55,9 +55,14 @@ const MILESTONES: Milestone[] = [
     body: 'Lola Louis passed away in October 2023. Her apartment — the last classroom — had to be given up. The chairs went into storage. The mission did not.',
   },
   {
+    year: '2025',
+    title: 'The play returns',
+    body: 'Original cast members and new performers staged the opening scene and Act II at The Wild Project in Manhattan.',
+  },
+  {
     year: 'Now',
     title: 'Raising the curtain again',
-    body: 'Led by Executive & Artistic Director Ann Lemond-Hume, we are a pre-launch nonprofit fundraising for a permanent Bronx studio. No active classes yet — every dollar funds the reopening, this time free for all, carrying Lola\u2019s work forward.',
+    body: 'Led by Executive & Artistic Director Ann Lemond-Hume, we are raising $261,000 to stage The Children\u2019s Legacy in full. A permanent Bronx studio with free classes comes next.',
   },
 ]
 
@@ -117,18 +122,17 @@ export default function AboutPage() {
         />
         <Reveal className="relative mx-auto max-w-2xl px-6 text-center">
           <h2 className="text-balance font-display text-3xl font-semibold text-foreground sm:text-4xl">
-            The next milestone is a signed lease.
+            The next milestone is opening night.
           </h2>
           <p className="mt-4 text-pretty leading-relaxed text-muted-foreground">
-            Help us write the next line of this story. Every gift funds the reopening of free
-            classes for the Bronx.
+            Help us write the next line of this story.
           </p>
           <div className="mt-8 flex justify-center">
             <Link
               href="/donate"
               className="btn-green inline-flex items-center justify-center rounded-full px-7 py-3 text-sm font-semibold transition-transform hover:scale-[1.03]"
             >
-              Fund a Chair · $1
+              Support the Play
             </Link>
           </div>
         </Reveal>

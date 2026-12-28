@@ -132,18 +132,17 @@ export default async function BlogPostPage({
         <section className="bg-muted py-20">
           <Reveal className="mx-auto max-w-2xl px-6 text-center">
             <h2 className="text-balance font-display text-3xl font-semibold text-foreground">
-              Help us reopen the doors.
+              Help raise the curtain.
             </h2>
             <p className="mt-4 text-pretty leading-relaxed text-muted-foreground">
-              Every gift fills a seat for the next generation of CAPAS students. Fund a chair for as
-              little as $1.
+              Gifts of every size help us stage The Children&apos;s Legacy in full.
             </p>
             <div className="mt-8 flex justify-center">
               <Link
                 href="/donate"
                 className="btn-green inline-flex items-center justify-center rounded-full px-7 py-3 text-sm font-semibold transition-transform hover:scale-[1.03]"
               >
-                Fund a Chair
+                Support the Play
               </Link>
             </div>
           </Reveal>

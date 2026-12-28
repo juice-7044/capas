@@ -220,16 +220,15 @@ export default function LegacyPage() {
             Give the gift of the performing arts.
           </h2>
           <p className="mt-4 text-pretty leading-relaxed text-muted-foreground">
-            Your generous donation reduces the cost of instruction, instrument rentals and
-            maintenance, costumes, performance fees, books, and supplies for the next generation of
-            CAPAS students.
+            Your gift helps us stage The Children&apos;s Legacy, Lola Louis&apos; play, in full and
+            bring it to students.
           </p>
           <div className="mt-8 flex justify-center">
             <Link
               href="/donate"
               className="btn-green inline-flex items-center justify-center rounded-full px-7 py-3 text-sm font-semibold transition-transform hover:scale-[1.03]"
             >
-              Sponsor a Child
+              Support the Play
             </Link>
           </div>
         </Reveal>

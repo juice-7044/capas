@@ -39,6 +39,7 @@ export const BLOG_POSTS: BlogPost[] = [
     cover: '/images/hero-chairs-light.png',
     coverAlt: 'Rows of empty chairs in a bright hall, waiting to be filled',
     body: [
+      { type: 'p', text: 'Update: we\u2019re staging The Children\u2019s Legacy first. The studio campaign will follow.' },
       { type: 'p', text: 'For thirty years, the chairs in our studio were never empty for long. Children filed in after school, seniors arrived for afternoon piano, and on weekends the whole building hummed with scales, monologues, and the thud of dance across a wood floor.' },
       { type: 'h2', text: 'A pause, not an ending' },
       { type: 'p', text: 'When we lost our founder, Lola Louis, in October 2023, we also paused our regular programming. It was never meant to be permanent. This year, we are laying the groundwork to reopen — and to do it in a way that honors Lola\u2019s deepest belief: that no child should ever be turned away for inability to pay.' },
@@ -59,6 +60,7 @@ export const BLOG_POSTS: BlogPost[] = [
     cover: '/images/piano-hands.jpg',
     coverAlt: 'Close-up of hands playing a piano keyboard',
     body: [
+      { type: 'p', text: 'Update: we\u2019re staging The Children\u2019s Legacy first. The studio campaign will follow.' },
       { type: 'p', text: 'We built the Fund a Chair campaign around a simple idea: a single dollar can hold a seat for a student who might otherwise never walk through our doors.' },
       { type: 'h2', text: 'Where your gift goes' },
       { type: 'p', text: 'Your donation reduces the cost of instruction, instrument rentals and maintenance, costumes, performance fees, books, and supplies. Because our classes are kept small, every gift directly increases the individual attention each student receives.' },

@@ -176,9 +176,8 @@ export default function FounderPage() {
                 instilled in every student who came through her classes.
               </p>
               <p>
-                Under her direction, CAPAS is raising the funds for a permanent Bronx home &mdash;
-                this time with the goal of making every class free, so the performing arts are truly
-                within reach of all.
+                Under her direction, CAPAS is raising the funds to stage Lola&apos;s play in full, and
+                then to open a permanent Bronx home with free classes.
               </p>
             </div>
           </Reveal>
@@ -189,18 +188,17 @@ export default function FounderPage() {
       <section className="bg-secondary py-20 text-secondary-foreground">
         <Reveal className="mx-auto max-w-2xl px-6 text-center">
           <h2 className="text-balance font-display text-3xl font-semibold sm:text-4xl">
-            Finish what Lola started.
+            Put Lola&apos;s play back on stage.
           </h2>
           <p className="mt-4 text-pretty leading-relaxed text-cream/80">
-            Her work needs a home again. Fund the reopening &mdash; free performing arts for the
-            Northeast Bronx, in her memory.
+            Help us produce The Children&apos;s Legacy in full, in her memory.
           </p>
           <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
             <Link
               href="/donate"
               className="btn-green inline-flex items-center justify-center rounded-full px-7 py-3 text-sm font-semibold transition-transform hover:scale-[1.03]"
             >
-              Fund a Chair · $1
+              Support the Play
             </Link>
             <Link
               href="/about"

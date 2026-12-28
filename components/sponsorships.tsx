@@ -1,124 +1,75 @@
 import { Reveal } from '@/components/reveal'
 import { cn } from '@/lib/utils'
+import { SPONSOR_LEVELS } from '@/lib/sponsor-levels'
 import { Check } from 'lucide-react'
 
-const TIERS = [
-  {
-    name: 'Chair Holder',
-    price: '$5,000',
-    line: 'Fund a section of seats',
-    perks: ['Your name on a row of the founding wall', 'Quarterly progress notes', 'First invite to opening night'],
-    featured: false,
-  },
-  {
-    name: 'Door Opener',
-    price: '$25,000',
-    line: 'Unlock a class for a full season',
-    perks: ['A named class on the schedule', 'Team visit to a pop-up rehearsal', 'Logo on season materials', 'Impact recap with your staff'],
-    featured: true,
-  },
-  {
-    name: 'Stage Builder',
-    price: '$100,000',
-    line: 'Build a room in the studio',
-    perks: ['A named rehearsal or recording room', 'Dedication plaque on opening day', 'Annual studio visit for your team', 'Named seat at the founding gala'],
-    featured: false,
-  },
-  {
-    name: 'Legacy Producer',
-    price: '$250,000+',
-    line: 'Anchor the permanent home',
-    perks: ['Founding cornerstone recognition', 'Naming rights on a lasting space', 'Seat at the table as we grow', 'A partnership measured in decades'],
-    featured: false,
-  },
-]
-
-export function Sponsorships() {
+export function Sponsorships({ showIntro = true }: { showIntro?: boolean }) {
   return (
-    <section id="partnerships" className="relative overflow-hidden bg-muted py-28 sm:py-36">
+    <section
+      id="partnerships"
+      className={cn('relative overflow-hidden bg-muted', showIntro ? 'py-28 sm:py-36' : 'py-20 sm:py-28')}
+    >
       <div className="relative mx-auto max-w-7xl px-6">
         <Reveal className="max-w-2xl">
-          <p className="font-label text-[0.7rem] text-primary md:text-xs">Corporate partnerships</p>
-          <h2 className="mt-5 font-display text-3xl font-semibold tracking-tight text-balance text-foreground sm:text-5xl">
-            Build with us, not for us.
-          </h2>
-          <p className="mt-5 text-lg leading-relaxed text-muted-foreground">
-            We&apos;re a pre-launch nonprofit with a thirty-year track record and no building yet.
-            Partner early and your name is drawn into the blueprint&mdash;not stapled on after the
-            fact. Every tier is a hand on the same pencil.
-          </p>
+          <p className="font-label text-[0.7rem] text-primary md:text-xs">Sponsor the play</p>
+          {showIntro ? (
+            <>
+              <h2 className="mt-5 text-balance font-display text-3xl font-semibold tracking-tight text-foreground sm:text-5xl">
+                Help stage The Children&apos;s Legacy.
+              </h2>
+              <p className="mt-5 text-lg leading-relaxed text-muted-foreground">
+                Sponsors will help us stage the whole play, pay the artists, and bring students to
+                see it. Levels start at $1,000 and are open to people and companies.
+              </p>
+            </>
+          ) : (
+            <h2 className="mt-5 text-balance font-display text-3xl font-semibold tracking-tight text-foreground sm:text-5xl">
+              Sponsor levels
+            </h2>
+          )}
         </Reveal>
 
-        <div className="mt-16 grid items-start gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {TIERS.map((tier, i) => (
+        <div className="mt-16 grid gap-6 sm:grid-cols-2 lg:grid-cols-6">
+          {SPONSOR_LEVELS.map((level, i) => (
             <Reveal
-              key={tier.name}
+              key={level.name}
               delay={i * 100}
               className={cn(
-                'flex flex-col rounded-2xl border p-7',
-                tier.featured
-                  ? 'border-primary bg-primary text-primary-foreground shadow-2xl shadow-primary/20 lg:-translate-y-3'
-                  : 'border-border bg-card',
+                'flex flex-col rounded-2xl border border-border bg-card p-7',
+                i < 3 ? 'lg:col-span-2' : 'lg:col-span-3',
               )}
             >
-              <h3
-                className={cn(
-                  'font-display text-xl font-semibold',
-                  tier.featured ? 'text-primary-foreground' : 'text-foreground',
-                )}
-              >
-                {tier.name}
-              </h3>
-              <p
-                className={cn(
-                  'mt-3 font-display text-3xl font-semibold',
-                  tier.featured ? 'text-primary-foreground' : 'text-primary',
-                )}
-              >
-                {tier.price}
-              </p>
-              <p
-                className={cn(
-                  'mt-2 text-sm',
-                  tier.featured ? 'text-primary-foreground/80' : 'text-muted-foreground',
-                )}
-              >
-                {tier.line}
-              </p>
+              <h3 className="font-display text-xl font-semibold text-foreground">{level.name}</h3>
+              <p className="mt-3 font-display text-3xl font-semibold text-primary">{level.price}</p>
 
               <ul className="mt-6 flex flex-1 flex-col gap-3">
-                {tier.perks.map((perk) => (
+                {level.perks.map((perk) => (
                   <li key={perk} className="flex items-start gap-2.5 text-sm">
-                    <Check
-                      className={cn(
-                        'mt-0.5 h-4 w-4 shrink-0',
-                        tier.featured ? 'text-primary-foreground' : 'text-primary',
-                      )}
-                    />
-                    <span
-                      className={cn(
-                        tier.featured ? 'text-primary-foreground/90' : 'text-muted-foreground',
-                      )}
-                    >
-                      {perk}
-                    </span>
+                    <Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
+                    <span className="text-muted-foreground">{perk}</span>
                   </li>
                 ))}
               </ul>
 
               <a
-                href="/partnerships"
-                className={cn(
-                  'mt-8 inline-flex items-center justify-center rounded-full px-6 py-3 text-sm font-semibold transition-transform hover:scale-[1.03]',
-                  tier.featured
-                    ? 'bg-primary-foreground text-primary'
-                    : 'bg-primary text-primary-foreground',
-                )}
+                href="/partnerships#inquire"
+                className="mt-8 inline-flex items-center justify-center rounded-full bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground transition-transform hover:scale-[1.03]"
               >
                 Book a call
               </a>
             </Reveal>
           ))}
+        </div>
+
+        <div className="mt-10 max-w-3xl space-y-3 text-sm leading-relaxed text-muted-foreground">
+          <p>
+            You can also give goods or services, such as printing, catering, set materials,
+            equipment, or transport. We&apos;ll recognize them at the level that matches their value.
+          </p>
+          <p>
+            Gifts are tax-deductible to the extent the law allows. The value of tickets and other
+            benefits is not deductible.
+          </p>
         </div>
       </div>
     </section>

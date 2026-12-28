@@ -14,7 +14,7 @@ export default function TicketsPage() {
       <LegacyPageHeader
         eyebrow="Future Productions"
         title="Join the Waitlist"
-        intro="The next run of The Children's Legacy is being scheduled. Add your name and you'll be the first to hear about dates, school matinees, and community performances."
+        intro="We're raising the money for the next run, and the theater and dates aren't set yet. Add your name and you'll be the first to hear about dates, school matinees, and community performances."
       />
 
       <section className="mx-auto max-w-2xl px-6 py-16">

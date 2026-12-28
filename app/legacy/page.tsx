@@ -1,5 +1,6 @@
 import Image from 'next/image'
 import Link from 'next/link'
+import { SITE_URL } from '@/lib/site'
 import { PRODUCTION } from '@/lib/legacy-production'
 
 export default function LegacyHome() {
@@ -30,7 +31,8 @@ export default function LegacyHome() {
               {PRODUCTION.tagline}
             </p>
             <p className="mt-3 text-sm text-[#c4bdb0]">
-              Written by {PRODUCTION.writtenBy} &middot; {PRODUCTION.runtime}
+              Written by {PRODUCTION.writtenBy}. Staged in part in July 2025. Now raising
+              $261,000 to stage it in full.
             </p>
             <div className="mt-9 flex flex-wrap gap-3">
               <Link
@@ -39,12 +41,12 @@ export default function LegacyHome() {
               >
                 Join the Waitlist
               </Link>
-              <Link
-                href="/playbill"
+              <a
+                href={`${SITE_URL}/donate`}
                 className="inline-flex items-center justify-center rounded-full border border-[#c9a227]/50 px-7 py-3 text-sm font-semibold text-[#f5f0e8] transition-colors hover:bg-[#c9a227]/10"
               >
-                Read the Playbill
-              </Link>
+                Support the Play
+              </a>
             </div>
           </div>
         </div>
@@ -121,6 +123,25 @@ export default function LegacyHome() {
           >
             View the full gallery &rarr;
           </Link>
+        </div>
+      </section>
+
+      {/* Support */}
+      <section className="border-t border-[#c9a227]/15">
+        <div className="mx-auto max-w-3xl px-6 py-20 text-center">
+          <h2 className="font-cinzel text-3xl font-semibold text-gradient-gold">
+            Help us stage the whole play
+          </h2>
+          <p className="mt-6 text-pretty text-lg leading-relaxed text-[#f5f0e8]/85">
+            In 2025 a volunteer cast performed the opening scene and Act II. We&apos;re raising
+            $261,000 to stage all of it, pay the artists, and bring students to see it.
+          </p>
+          <a
+            href={`${SITE_URL}/donate`}
+            className="btn-gold mt-9 inline-flex items-center justify-center rounded-full px-7 py-3 text-sm font-semibold"
+          >
+            Support the Play
+          </a>
         </div>
       </section>
 

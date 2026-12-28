@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { LEGACY_SITE_URL } from '@/lib/site'
 import type { ReactNode } from 'react'
 import { Cinzel } from 'next/font/google'
 import { LegacyNav } from '@/components/legacy/legacy-nav'
@@ -10,13 +11,30 @@ const cinzel = Cinzel({
   variable: '--font-cinzel',
 })
 
+const SHARE_TITLE = "The Children's Legacy \u2014 A Lola Louis Production"
+const SHARE_DESCRIPTION = "The Children's Legacy, a play by Lola Louis. Help us stage it in full."
+const SHARE_IMAGE = '/images/legacy/tcl-keyart.png'
+
 export const metadata: Metadata = {
   title: {
-    default: "The Children's Legacy \u2014 A Lola Louis Production",
+    default: SHARE_TITLE,
     template: "%s \u2014 The Children's Legacy",
   },
-  description:
-    "The Children's Legacy is a dramatic journey through African and African American history, guided by a Griot. Written by Lola Lenore Louis and presented by Lola Louis' Creative & Performing Arts.",
+  description: SHARE_DESCRIPTION,
+  openGraph: {
+    type: 'website',
+    url: LEGACY_SITE_URL,
+    siteName: "The Children's Legacy",
+    title: SHARE_TITLE,
+    description: SHARE_DESCRIPTION,
+    images: [SHARE_IMAGE],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: SHARE_TITLE,
+    description: SHARE_DESCRIPTION,
+    images: [SHARE_IMAGE],
+  },
 }
 
 export default function LegacyLayout({ children }: { children: ReactNode }) {

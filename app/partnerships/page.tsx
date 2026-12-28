@@ -4,11 +4,12 @@ import { PageHero } from '@/components/page-hero'
 import { Sponsorships } from '@/components/sponsorships'
 import { LeadForm } from '@/components/lead-form'
 import { Reveal } from '@/components/reveal'
+import { SPONSOR_LEVELS } from '@/lib/sponsor-levels'
 
 export const metadata: Metadata = {
-  title: 'Corporate Partnerships | Lola Louis\u2019 Creative & Performing Arts',
+  title: 'Sponsor The Children\u2019s Legacy | Lola Louis\u2019 Creative & Performing Arts',
   description:
-    'Build with us, not for us. Early corporate partners are drawn into the blueprint of a reopening Bronx arts institution. Four tiers, from Chair Holder to Legacy Producer.',
+    'Help stage Lola Louis\u2019 play in full. Five sponsor levels, from $1,000 to $50,000, open to people and companies.',
   alternates: { canonical: '/partnerships' },
 }
 
@@ -16,14 +17,14 @@ export default function PartnershipsPage() {
   return (
     <SiteShell>
       <PageHero
-        eyebrow="Build with us"
-        title="Your name in the blueprint, not stapled on after."
-        intro="We're a pre-launch nonprofit with a thirty-year track record and no building yet. Partner early and you help decide what gets built — the room, the wing, the whole house."
+        eyebrow="Partnerships"
+        title="Help stage The Children’s Legacy."
+        intro="Lola Louis' play returned to the stage in July 2025 with a volunteer cast. Sponsors will help us stage all of it, pay the artists, and bring students to see it. Levels start at $1,000 and are open to people and companies."
       />
 
-      <Sponsorships />
+      <Sponsorships showIntro={false} />
 
-      <section className="bg-off-white py-20 sm:py-28">
+      <section id="inquire" className="scroll-mt-20 bg-off-white py-20 sm:py-28">
         <div className="mx-auto grid max-w-6xl gap-12 px-6 lg:grid-cols-2 lg:gap-16">
           <Reveal>
             <p className="font-label text-[0.7rem] text-primary md:text-xs">Start the conversation</p>
@@ -31,22 +32,21 @@ export default function PartnershipsPage() {
               Book a twelve-minute call.
             </h2>
             <p className="mt-5 leading-relaxed text-muted-foreground">
-              Tell us a little about your company and what you care about. We&apos;ll send our
-              partnership deck and find a time to talk — no pressure, no boilerplate pitch. Every
-              partnership here is designed with you, not sold to you.
+              Tell us a little about you or your company and what you care about. We&apos;ll send our
+              pitch deck and find a time to talk.
             </p>
             <ul className="mt-8 space-y-3 text-sm text-muted-foreground">
               <li className="flex gap-3">
                 <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-primary" />
-                Named spaces, from a single class to the permanent center
+                Credit in the program and materials
               </li>
               <li className="flex gap-3">
                 <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-primary" />
-                Employee-family enrollment priority the day we open
+                Tickets for your guests or team
               </li>
               <li className="flex gap-3">
                 <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-primary" />
-                Quarterly impact reports built from real enrollment data
+                A report after the run on what the gifts paid for
               </li>
             </ul>
           </Reveal>
@@ -54,27 +54,24 @@ export default function PartnershipsPage() {
           <Reveal delay={120} className="rounded-2xl border border-border bg-card p-6 sm:p-8">
             <LeadForm
               formName="partnership-inquiry"
-              submitLabel="Request the partnership deck"
+              submitLabel="Request the pitch deck"
               successBody="Our partnerships lead will reach out within two business days with the deck and a few times to talk."
               fields={[
-                { name: 'company', label: 'Company', type: 'text', required: true },
+                { name: 'company', label: 'Company (if any)', type: 'text' },
                 { name: 'name', label: 'Your name', type: 'text', required: true },
-                { name: 'email', label: 'Work email', type: 'email', required: true },
+                { name: 'email', label: 'Email', type: 'email', required: true },
                 {
                   name: 'tier',
-                  label: 'Tier of interest',
+                  label: 'Level of interest',
                   type: 'select',
                   options: [
-                    'Chair Holder ($5,000)',
-                    'Door Opener ($25,000)',
-                    'Stage Builder ($100,000)',
-                    'Legacy Producer ($250,000+)',
+                    ...SPONSOR_LEVELS.map((l) => `${l.name} (${l.price})`),
                     'Not sure yet',
                   ],
                 },
                 {
                   name: 'message',
-                  label: 'What does your company care about?',
+                  label: 'What do you care about?',
                   type: 'textarea',
                 },
               ]}

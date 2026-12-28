@@ -4,30 +4,31 @@ import { PageHero } from '@/components/page-hero'
 import { DonateWidget } from '@/components/donate-widget'
 import { InstrumentAccent } from '@/components/instrument-accent'
 import { Reveal } from '@/components/reveal'
-import { ShieldCheck, HeartHandshake, FileText, Building2 } from 'lucide-react'
+import Link from 'next/link'
+import { ShieldCheck, HeartHandshake, FileText, Shirt, GraduationCap } from 'lucide-react'
 
 export const metadata: Metadata = {
-  title: 'Donate — Fund a Chair | Lola Louis\u2019 Creative & Performing Arts',
+  title: 'Donate — Support the Play | Lola Louis\u2019 Creative & Performing Arts',
   description:
-    'We reopen when the room fills. Fund a chair from $1 and put your name on the founding wall. 501(c)(3) — every gift is tax-deductible.',
+    'Help put The Children\u2019s Legacy back on stage. Your gift goes toward the production and its education program.',
   alternates: { canonical: '/donate' },
 }
 
 const USES = [
   {
-    icon: Building2,
-    title: 'A room with a lease',
-    body: 'The single largest need: a permanent, insured space in the Northeast Bronx where classes can run year-round.',
-  },
-  {
     icon: HeartHandshake,
-    title: 'Teaching artists, paid fairly',
-    body: 'Working Bronx artists earning a real wage to teach piano, ballet, hip-hop, drums, and theatre.',
+    title: 'Artists, paid.',
+    body: 'Actors, directors, designers, and backstage crew, for work that volunteers did in 2025.',
   },
   {
-    icon: FileText,
-    title: 'Instruments & sprung floors',
-    body: 'A working piano, mirrors, barres, and dance-safe floors — the plain hardware that makes a stage.',
+    icon: Shirt,
+    title: 'Costumes, sets, and effects.',
+    body: 'Act I moves through centuries of history, and it needs the clothes and the staging to match.',
+  },
+  {
+    icon: GraduationCap,
+    title: 'Students in the seats.',
+    body: 'Low-cost student matinees, workshops, and a free lesson guide for teachers.',
   },
 ]
 
@@ -35,9 +36,9 @@ export default function DonatePage() {
   return (
     <SiteShell>
       <PageHero
-        eyebrow="Fund a chair"
-        title="We reopen when the room fills."
-        intro="No classes are running yet — we're honest about that. Every dollar goes to the building, the floors, and the teachers who turn an empty room into a stage. Give what you can; a dollar counts."
+        eyebrow="Support the play"
+        title="Put The Children’s Legacy back on stage."
+        intro="We're raising $261,000 to stage Lola Louis' play in full and bring it to students. In 2025 the cast and crew volunteered. This time we want to pay them."
       />
 
       <section className="relative overflow-hidden bg-off-white py-20 sm:py-28">
@@ -58,8 +59,7 @@ export default function DonatePage() {
                 Where your gift goes
               </h2>
               <p className="mt-3 leading-relaxed text-muted-foreground">
-                We&apos;re pre-launch and fully transparent. Here&apos;s the unglamorous, honest list
-                of what we&apos;re building with your gift.
+                Here is what the money pays for.
               </p>
             </Reveal>
 
@@ -81,12 +81,23 @@ export default function DonatePage() {
               ))}
             </div>
 
+            <p className="leading-relaxed text-muted-foreground">
+              Giving $1,000 or more? See the{' '}
+              <Link
+                href="/partnerships"
+                className="font-medium text-primary underline underline-offset-4"
+              >
+                sponsor levels
+              </Link>
+              , which are open to people and companies alike.
+            </p>
+
             <Reveal className="flex flex-wrap items-center gap-x-6 gap-y-3 rounded-2xl border border-border bg-muted p-6 text-sm text-muted-foreground">
               <span className="inline-flex items-center gap-2">
                 <ShieldCheck className="h-4 w-4 text-primary" /> 501(c)(3) nonprofit
               </span>
               <span className="inline-flex items-center gap-2">
-                <HeartHandshake className="h-4 w-4 text-primary" /> Tax-deductible
+                <HeartHandshake className="h-4 w-4 text-primary" /> Tax-deductible to the extent the law allows
               </span>
               <span className="inline-flex items-center gap-2">
                 <FileText className="h-4 w-4 text-primary" /> Financials on request

@@ -83,7 +83,7 @@ export function SiteHeader() {
             href="/donate"
             className="btn-green hidden rounded-full px-5 py-2 text-sm font-semibold transition-transform hover:scale-[1.03] sm:inline-flex"
           >
-            Fund a Chair · $1
+            Support the Play
           </Link>
           <button
             type="button"
@@ -131,7 +131,7 @@ export function SiteHeader() {
                 href="/donate"
                 className="btn-green block rounded-full px-5 py-3 text-center text-base font-semibold"
               >
-                Fund a Chair · $1
+                Support the Play
               </Link>
             </li>
           </ul>

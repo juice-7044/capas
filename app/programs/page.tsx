@@ -7,7 +7,7 @@ import { InstrumentAccent } from '@/components/instrument-accent'
 import { Reveal } from '@/components/reveal'
 
 export const metadata: Metadata = {
-  title: 'Programs · Free Classes, Opening Soon | CAPAS',
+  title: 'Programs · Free Classes, When Our Studio Opens | CAPAS',
   description:
     'A preview of the free performing arts classes coming to the Northeast Bronx — piano, ballet, hip-hop, guitar, violin, and drama. Join the waitlist for opening day.',
   alternates: { canonical: '/programs' },
@@ -18,8 +18,8 @@ export default function ProgramsPage() {
     <SiteShell>
       <PageHero
         eyebrow="Future programs"
-        title="The classes are ready. The room is not — yet."
-        intro="Every program below is planned, priced at zero, and waiting on one thing: a signed lease. We're pre-launch, so nothing is running today. Join a waitlist and we'll hold your spot the day the doors open."
+        title="Free classes, when our studio opens."
+        intro="We're staging The Children's Legacy first, and the studio follows. No classes are running today. Join the waitlist and we'll write to you when there's news."
       >
         <div className="mt-8 inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/5 px-4 py-2 text-sm font-medium text-primary">
           <span className="inline-flex h-2 w-2 rounded-full bg-primary" />
@@ -30,7 +30,9 @@ export default function ProgramsPage() {
       <Classes />
 
       {/* Waitlist */}
-      <section className="relative overflow-hidden bg-off-white py-24 sm:py-32">
+      <section
+        id="waitlist"
+        className="relative scroll-mt-20 overflow-hidden bg-off-white py-24 sm:py-32">
         <InstrumentAccent
           instrument="guitar"
           opacity={0.05}
@@ -44,8 +46,8 @@ export default function ProgramsPage() {
               Be first through the door.
             </h2>
             <p className="mt-4 text-pretty leading-relaxed text-muted-foreground">
-              Tell us who&apos;s enrolling and what they want to learn. When we reach our goal and
-              sign a lease, waitlist families get first pick of times &mdash; before we open
+              Tell us who&apos;s enrolling and what they want to learn. When we open
+              our studio, waitlist families get first pick of times &mdash; before we open
               registration to anyone else. No tuition, ever.
             </p>
           </Reveal>

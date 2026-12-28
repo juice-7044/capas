@@ -35,7 +35,7 @@ export const metadata: Metadata = {
     template: '%s | Lola Louis\u2019 Creative & Performing Arts',
   },
   description:
-    'A Northeast Bronx 501(c)(3) performing arts nonprofit founded by Lola Louis in 1985. For 30 years we taught piano, voice, dance, drama, and musical theatre. Help us reopen — free classes for every age. Fund a chair for $1.',
+    'A Northeast Bronx performing arts nonprofit founded by Lola Louis. Help us stage her play, The Children\u2019s Legacy, in full.',
   applicationName: "Lola Louis' Creative & Performing Arts",
   generator: 'v0.app',
   keywords: [
@@ -65,7 +65,7 @@ export const metadata: Metadata = {
     siteName: "Lola Louis' Creative & Performing Arts",
     title: "Lola Louis' Creative & Performing Arts | Bronx Performing Arts Nonprofit",
     description:
-      'A 30-year Northeast Bronx performing arts nonprofit, raising the curtain again. Help us reopen with free classes for every age — fund a chair for $1.',
+      'A Northeast Bronx performing arts nonprofit founded by Lola Louis. Help us stage her play, The Children\u2019s Legacy, in full.',
     images: [
       {
         url: '/images/og-capas.png',
@@ -79,7 +79,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: "Lola Louis' Creative & Performing Arts | Bronx Performing Arts Nonprofit",
     description:
-      'A 30-year Northeast Bronx performing arts nonprofit, raising the curtain again. Fund a chair for $1.',
+      'A Northeast Bronx performing arts nonprofit founded by Lola Louis. Help us stage her play, The Children\u2019s Legacy, in full.',
     images: ['/images/og-capas.png'],
   },
   robots: {

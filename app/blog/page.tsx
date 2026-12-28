@@ -19,7 +19,7 @@ export default function BlogPage() {
       <PageHero
         eyebrow="The CAPAS Blog"
         title="News, stories, and life around the studio."
-        intro="Updates from our reopening campaign, spotlights on our programs, and the people who make this community what it is."
+        intro="Updates on The Children’s Legacy, spotlights on our programs, and the people who make this community what it is."
       />
       <BlogIndex posts={posts} />
     </SiteShell>

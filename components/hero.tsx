@@ -56,13 +56,13 @@ export function Hero() {
             transition={{ duration: 0.8, delay: 0.08 }}
             className="mt-5 text-balance font-display text-4xl leading-[1.02] tracking-tight text-cream sm:text-6xl lg:text-7xl"
           >
-            <span className="block font-light italic text-cream/55">
-              Every chair on this stage
+            <span className="block font-light italic text-cream/55">Help us bring</span>
+            <span className="block pb-[0.15em] font-black text-gradient-green-bright">
+              The Children&apos;s Legacy
             </span>
-            <span className="block font-black text-gradient-green-bright">
-              is waiting for someone
+            <span className="block font-light">
+              back to the stage, from first scene to last.
             </span>
-            <span className="block font-light">who can&apos;t afford to sit in it.</span>
           </motion.h1>
 
           <motion.p
@@ -71,9 +71,9 @@ export function Hero() {
             transition={{ duration: 0.7, delay: 0.2 }}
             className="mt-7 max-w-xl text-pretty text-base leading-relaxed text-cream/75 md:text-lg"
           >
-            For thirty years we taught the Northeast Bronx to sing, dance, and take the stage. Then
-            we lost our space. We&apos;re raising the curtain again&mdash;and every seat we fill
-            brings us closer to opening the doors.
+            In July 2025, a volunteer cast of 21 performed the opening scene and Act II of Lola
+            Louis&apos; play in Manhattan. Now we&apos;re raising $261,000 to stage all of it, with
+            paid artists, full costumes, and a program for students.
           </motion.p>
 
           <motion.div
@@ -86,19 +86,19 @@ export function Hero() {
               href="/donate"
               className="btn-green inline-flex items-center justify-center rounded-full px-7 py-3 text-sm font-semibold transition-transform hover:scale-[1.03]"
             >
-              Fund a Chair · $1
+              Support the Play
             </Link>
             <Link
-              href="/about"
+              href="#play"
               className="btn-gold inline-flex items-center justify-center rounded-full px-7 py-3 text-sm font-semibold transition-transform hover:scale-[1.03]"
             >
-              Our 30-Year Story
+              About the Play
             </Link>
             <Link
               href="/partnerships"
               className="btn-purple inline-flex items-center justify-center rounded-full px-7 py-3 text-sm font-semibold transition-transform hover:scale-[1.03]"
             >
-              Partner With Us
+              Become a Sponsor
             </Link>
           </motion.div>
 

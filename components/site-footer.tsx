@@ -30,8 +30,8 @@ export function SiteFooter() {
               className="h-16 w-auto"
             />
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-cream/75">
-              {SITE.name}. Three decades of affordable performing arts in the Bronx&mdash;raising the
-              curtain again, this time free for all.
+              {SITE.name}. Three decades of performing arts in the Bronx, now bringing
+              The Children&apos;s Legacy back to the stage.
             </p>
             <p className="mt-6 text-balance font-display text-lg leading-snug text-cream">
               {SITE.tagline}

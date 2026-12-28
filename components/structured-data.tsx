@@ -20,7 +20,7 @@ export function StructuredData() {
       image: `${SITE_URL}/images/og-capas.png`,
       email: SITE.email,
       description:
-        'A 501(c)(3) performing arts nonprofit in the Northeast Bronx, founded by Lola Louis in 1985. CAPAS teaches piano, voice, dance, drama, art, and musical theatre to students of every age — children (ages three and up), adults, seniors, and students with special needs — and is raising funds to reopen with free classes for all.',
+        'A 501(c)(3) performing arts nonprofit in the Northeast Bronx, founded by Lola Louis in 1985. CAPAS teaches piano, voice, dance, drama, art, and musical theatre to students of every age — children (ages three and up), adults, seniors, and students with special needs — and is raising funds to stage The Children\u2019s Legacy, a play by Lola Louis, in full.',
       slogan: SITE.tagline,
       foundingDate: '1985',
       founder: { '@id': `${SITE_URL}/#founder` },

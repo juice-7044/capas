@@ -1,4 +1,5 @@
 export const SITE_URL = 'https://lolalouiscapas.org'
+export const LEGACY_SITE_URL = 'https://legacy.lolalouiscapas.org'
 
 export const SITE = {
   name: "Lola Louis' Creative & Performing Arts",
@@ -10,13 +11,21 @@ export const SITE = {
   neighborhood: 'Northeast Bronx',
   country: 'US',
   tagline: 'The chairs are empty. The stage is not.',
+  // The studio's "Fund a Chair" form. Gifts made here are for the studio, not the play.
   zeffyUrl: 'https://www.zeffy.com/en-US/donation-form/light-up-a-chair',
+  // The play's own Zeffy form. Paste its link here to switch on online giving for the play.
+  playZeffyUrl: '',
 }
 
-/** Build a Zeffy donation link, pre-filling the amount when provided. */
-export function zeffyDonate(amount?: number) {
-  if (!amount || amount < 1) return SITE.zeffyUrl
-  return `${SITE.zeffyUrl}?amount=${Math.round(amount)}`
+/** Link for a gift to the play: its Zeffy form once there is one, an email until then. */
+export function playGiveUrl(amount: number, monthly: boolean) {
+  const dollars = Math.round(amount)
+  if (SITE.playZeffyUrl) return `${SITE.playZeffyUrl}?amount=${dollars}`
+  const subject = encodeURIComponent("A gift to The Children's Legacy")
+  const body = encodeURIComponent(
+    `I'd like to give $${dollars}${monthly ? ' a month' : ''} to The Children's Legacy. Please tell me how.`,
+  )
+  return `mailto:${SITE.email}?subject=${subject}&body=${body}`
 }
 
 export const NAV = [
@@ -29,7 +38,7 @@ export const NAV = [
   { label: 'Contact', href: '/contact' },
   {
     label: "The Children's Legacy",
-    href: 'https://legacy.lolalouiscapas.org',
+    href: LEGACY_SITE_URL,
     external: true,
   },
 ]

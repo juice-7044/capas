@@ -2,15 +2,13 @@
 
 import { useState } from 'react'
 import { cn } from '@/lib/utils'
-import { zeffyDonate } from '@/lib/site'
+import { GiveButton } from '@/components/give-button'
 
 const PRESETS = [1, 25, 50, 100, 250, 500]
 
 export function DonateWidget() {
   const [amount, setAmount] = useState(50)
   const [recurring, setRecurring] = useState(false)
-
-  const minutes = amount // $1 = 1 minute of instruction
 
   return (
     <div className="rounded-2xl border border-border bg-card p-6 sm:p-8">
@@ -70,29 +68,11 @@ export function DonateWidget() {
         </div>
       </label>
 
-      {/* Impact tracker */}
-      <div className="mt-5 rounded-xl border border-primary/20 bg-primary/5 p-4">
-        <p className="text-sm text-foreground">
-          Your gift funds{' '}
-          <span className="font-display text-lg font-semibold text-primary">
-            {minutes.toLocaleString()}
-          </span>{' '}
-          minute{minutes === 1 ? '' : 's'} of free arts instruction
-          {recurring ? ', every single month' : ''}.
-        </p>
-      </div>
-
-      <a
-        href={zeffyDonate(amount)}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="btn-green mt-5 flex w-full items-center justify-center rounded-full py-3.5 text-base font-semibold transition-transform hover:scale-[1.01]"
-      >
-        {recurring ? `Give $${amount}/mo` : `Give $${amount}`} &amp; fund a chair
-      </a>
-      <p className="mt-3 text-center text-xs text-muted-foreground">
-        501(c)(3) · tax-deductible · secure checkout via Zeffy
+      <p className="mt-5 rounded-xl border border-primary/20 bg-primary/5 p-4 text-sm text-foreground">
+        Your gift goes toward the production and its education program.
       </p>
+
+      <GiveButton amount={amount} monthly={recurring} />
     </div>
   )
 }

@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+import Link from 'next/link'
 import { Reveal } from '@/components/reveal'
 import { Piano, Music2, Mic2, Guitar, Drama, Drum, Lock, X, type LucideIcon } from 'lucide-react'
 
@@ -76,7 +77,7 @@ function Door({ c, delay, onOpen }: { c: ClassItem; delay: number; onOpen: () =>
           <h3 className="font-display text-2xl font-semibold text-foreground">{c.name}</h3>
           <p className="mt-1 text-sm text-muted-foreground">Ages {c.ages}</p>
           <p className="mt-5 text-sm font-medium text-primary">
-            Opens at $250K &middot; join the waitlist &rarr;
+            Opens with our new studio &middot; join the waitlist &rarr;
           </p>
         </div>
       </button>
@@ -85,8 +86,6 @@ function Door({ c, delay, onOpen }: { c: ClassItem; delay: number; onOpen: () =>
 }
 
 function Modal({ c, onClose }: { c: ClassItem; onClose: () => void }) {
-  const [joined, setJoined] = useState(false)
-
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => e.key === 'Escape' && onClose()
     window.addEventListener('keydown', onKey)
@@ -128,24 +127,18 @@ function Modal({ c, onClose }: { c: ClassItem; onClose: () => void }) {
           <p className="mt-5 text-[15px] leading-relaxed text-muted-foreground">{c.blurb}</p>
 
           <div className="mt-7 rounded-xl border border-border bg-muted p-4 text-sm text-muted-foreground">
-            <span className="font-medium text-foreground">This class is locked.</span> It opens the
-            day we hit $250K and sign a lease. Join the waitlist and we&apos;ll hold your spot the
-            moment the doors open&mdash;no tuition, ever.
+            <span className="font-medium text-foreground">This class isn&apos;t running yet.</span>{' '}
+            It opens with our new studio, after the play. Join the waitlist and we&apos;ll write to
+            you when there&apos;s news.
           </div>
 
-          {joined ? (
-            <p className="mt-6 rounded-full bg-primary/10 px-6 py-3 text-center text-sm font-semibold text-primary">
-              You&apos;re on the list. We&apos;ll be in touch the day the doors open.
-            </p>
-          ) : (
-            <button
-              type="button"
-              onClick={() => setJoined(true)}
-              className="btn-green mt-6 inline-flex w-full items-center justify-center rounded-full px-6 py-3.5 text-sm font-semibold transition-transform hover:scale-[1.02]"
-            >
-              Join the {c.name} waitlist
-            </button>
-          )}
+          <Link
+            href="/programs#waitlist"
+            onClick={onClose}
+            className="btn-green mt-6 inline-flex w-full items-center justify-center rounded-full px-6 py-3.5 text-sm font-semibold transition-transform hover:scale-[1.02]"
+          >
+            Join the waitlist
+          </Link>
         </div>
       </div>
     </div>
@@ -164,8 +157,9 @@ export function Classes() {
             Every door is locked. Together we hold the key.
           </h2>
           <p className="mt-5 text-lg leading-relaxed text-muted-foreground">
-            No classes are running yet. Each door below opens the day we reach $250K and sign a
-            lease. Tap one to see what&apos;s inside&mdash;and hold your free spot on the waitlist.
+            No classes are running yet. These are the free classes we plan to offer when we open our
+            new studio, after the play. Join a waitlist and we&apos;ll write to you when
+            there&apos;s news.
           </p>
         </Reveal>
 
