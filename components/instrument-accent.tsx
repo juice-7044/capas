@@ -4,9 +4,9 @@ import { cn } from '@/lib/utils'
 type Instrument = 'piano' | 'violin' | 'guitar'
 
 const SRC: Record<Instrument, string> = {
-  piano: '/images/piano.png',
-  violin: '/images/violin.png',
-  guitar: '/images/guitar.png',
+  piano: '/images/piano.webp',
+  violin: '/images/violin.webp',
+  guitar: '/images/guitar.webp',
 }
 
 /**

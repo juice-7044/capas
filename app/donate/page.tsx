@@ -8,7 +8,7 @@ import Link from 'next/link'
 import { ShieldCheck, HeartHandshake, FileText, Shirt, GraduationCap } from 'lucide-react'
 
 export const metadata: Metadata = {
-  title: 'Donate — Support the Play | Lola Louis\u2019 Creative & Performing Arts',
+  title: 'Donate: Support the Play',
   description:
     'Help put The Children\u2019s Legacy back on stage. Your gift goes toward the production and its education program.',
   alternates: { canonical: '/donate' },

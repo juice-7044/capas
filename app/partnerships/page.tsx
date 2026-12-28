@@ -7,7 +7,7 @@ import { Reveal } from '@/components/reveal'
 import { SPONSOR_LEVELS } from '@/lib/sponsor-levels'
 
 export const metadata: Metadata = {
-  title: 'Sponsor The Children\u2019s Legacy | Lola Louis\u2019 Creative & Performing Arts',
+  title: 'Sponsor The Children\u2019s Legacy',
   description:
     'Help stage Lola Louis\u2019 play in full. Five sponsor levels, from $1,000 to $50,000, open to people and companies.',
   alternates: { canonical: '/partnerships' },

@@ -30,9 +30,8 @@ const spaceGrotesk = Space_Grotesk({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default:
-      "Lola Louis' Creative & Performing Arts | Bronx Performing Arts Nonprofit",
-    template: '%s | Lola Louis\u2019 Creative & Performing Arts',
+    default: "Lola Louis' Creative & Performing Arts | Bronx Nonprofit",
+    template: '%s | CAPAS',
   },
   description:
     'A Northeast Bronx performing arts nonprofit founded by Lola Louis. Help us stage her play, The Children\u2019s Legacy, in full.',
@@ -68,7 +67,7 @@ export const metadata: Metadata = {
       'A Northeast Bronx performing arts nonprofit founded by Lola Louis. Help us stage her play, The Children\u2019s Legacy, in full.',
     images: [
       {
-        url: '/images/og-capas.png',
+        url: '/images/og-capas.jpg',
         width: 1200,
         height: 630,
         alt: 'Rows of empty chairs in a bright community hall, waiting to be filled',
@@ -80,7 +79,7 @@ export const metadata: Metadata = {
     title: "Lola Louis' Creative & Performing Arts | Bronx Performing Arts Nonprofit",
     description:
       'A Northeast Bronx performing arts nonprofit founded by Lola Louis. Help us stage her play, The Children\u2019s Legacy, in full.',
-    images: ['/images/og-capas.png'],
+    images: ['/images/og-capas.jpg'],
   },
   robots: {
     index: true,

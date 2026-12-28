@@ -10,7 +10,7 @@ export function Mission() {
         {/* Full-bleed documentary image */}
         <div className="relative min-h-[52vh] lg:min-h-[88vh]">
           <Image
-            src="/images/mission-door.png"
+            src="/images/mission-door.webp"
             alt="A Northeast Bronx mother stands in a doorway with her daughter, who holds a dance bag"
             fill
             sizes="(max-width: 1024px) 100vw, 50vw"

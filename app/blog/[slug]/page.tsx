@@ -18,10 +18,11 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params
   const post = getPostBySlug(slug)
-  if (!post) return { title: 'Post not found | CAPAS' }
+  if (!post) return { title: 'Post not found' }
 
   return {
-    title: `${post.title} | CAPAS Blog`,
+    // Leave the site name off long titles so search results don't cut them short.
+    title: post.title.length > 52 ? { absolute: post.title } : post.title,
     description: post.excerpt,
     alternates: { canonical: `/blog/${post.slug}` },
     openGraph: {

@@ -13,7 +13,7 @@ const cinzel = Cinzel({
 
 const SHARE_TITLE = "The Children's Legacy \u2014 A Lola Louis Production"
 const SHARE_DESCRIPTION = "The Children's Legacy, a play by Lola Louis. Help us stage it in full."
-const SHARE_IMAGE = '/images/legacy/tcl-keyart.png'
+const SHARE_IMAGE = '/images/legacy/tcl-keyart-share.jpg'
 
 export const metadata: Metadata = {
   title: {

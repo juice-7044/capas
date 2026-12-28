@@ -36,7 +36,7 @@ export const BLOG_POSTS: BlogPost[] = [
     date: '2026-08-01',
     author: 'Ann Lemond-Hume',
     readingTime: '4 min read',
-    cover: '/images/hero-chairs-light.png',
+    cover: '/images/hero-chairs-light.webp',
     coverAlt: 'Rows of empty chairs in a bright hall, waiting to be filled',
     body: [
       { type: 'p', text: 'Update: we\u2019re staging The Children\u2019s Legacy first. The studio campaign will follow.' },
@@ -57,7 +57,7 @@ export const BLOG_POSTS: BlogPost[] = [
     date: '2026-07-18',
     author: 'Development Team',
     readingTime: '3 min read',
-    cover: '/images/piano-hands.jpg',
+    cover: '/images/piano-hands.webp',
     coverAlt: 'Close-up of hands playing a piano keyboard',
     body: [
       { type: 'p', text: 'Update: we\u2019re staging The Children\u2019s Legacy first. The studio campaign will follow.' },
@@ -78,7 +78,7 @@ export const BLOG_POSTS: BlogPost[] = [
     date: '2026-07-02',
     author: 'Faculty',
     readingTime: '5 min read',
-    cover: '/images/piano.png',
+    cover: '/images/piano.webp',
     coverAlt: 'An upright piano in a warm practice room',
     body: [
       { type: 'p', text: 'CAPAS began with piano and voice students in Lola\u2019s living room, and music has remained the backbone of everything we do. Our program spans ages three and up — and because it is never too late to start, seniors are welcome too.' },
@@ -97,7 +97,7 @@ export const BLOG_POSTS: BlogPost[] = [
     date: '2026-06-20',
     author: 'Shakira DeAbreu',
     readingTime: '6 min read',
-    cover: '/images/lola-griot.png',
+    cover: '/images/lola-griot.webp',
     coverAlt: 'A performer in the role of a West African Griot storyteller',
     body: [
       { type: 'p', text: 'Reviving The Children\u2019s Legacy meant bringing original cast members back into the room — some of whom first performed these roles as teenagers, decades ago.' },
@@ -117,7 +117,7 @@ export const BLOG_POSTS: BlogPost[] = [
     date: '2026-06-05',
     author: 'Alumni Network',
     readingTime: '4 min read',
-    cover: '/images/drummer.jpg',
+    cover: '/images/drummer.webp',
     coverAlt: 'A young drummer performing on stage',
     body: [
       { type: 'p', text: 'Ask a CAPAS alum what the studio meant to them and you will rarely hear about technique first. You hear the word home.' },
@@ -135,7 +135,7 @@ export const BLOG_POSTS: BlogPost[] = [
     date: '2026-05-22',
     author: 'Education Team',
     readingTime: '3 min read',
-    cover: '/images/bronx-kids.png',
+    cover: '/images/bronx-kids.webp',
     coverAlt: 'Children participating in an arts workshop',
     body: [
       { type: 'p', text: 'Our educational programming extends beyond our own studio walls and into neighborhood schools through arts-integration partnerships.' },

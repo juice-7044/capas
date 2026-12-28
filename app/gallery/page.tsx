@@ -4,7 +4,7 @@ import { PageHero } from '@/components/page-hero'
 import { GalleryGrid } from '@/components/gallery/gallery-grid'
 
 export const metadata: Metadata = {
-  title: 'Gallery · Productions, Recitals & Community | CAPAS',
+  title: 'Photo Gallery',
   description:
     'Photos and video from Lola Louis\u2019 Creative & Performing Arts \u2014 stage productions, student recitals, and community performances across the Bronx. Filter by production, year, or media type.',
   alternates: { canonical: '/gallery' },

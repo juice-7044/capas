@@ -6,7 +6,7 @@ import { InstrumentAccent } from '@/components/instrument-accent'
 import { Reveal } from '@/components/reveal'
 
 export const metadata: Metadata = {
-  title: 'Lola Louis · Founder & Artistic Director | CAPAS',
+  title: 'Lola Louis, Founder & Artistic Director',
   description:
     'The story of Lola Lenore Louis (1945\u20132023) \u2014 Trinidad-born actress, director, singer, pianist, and folk dancer who founded Lola Louis\u2019 Creative & Performing Arts to liberate young minds from what she called \u201climitation thinking.\u201d',
   alternates: { canonical: '/founder' },
@@ -56,7 +56,7 @@ export default function FounderPage() {
             className="relative aspect-[4/5] overflow-hidden rounded-3xl border border-border shadow-2xl shadow-secondary/15"
           >
             <Image
-              src="/images/lola-griot.png"
+              src="/images/lola-griot.webp"
               alt="Lola Louis performing as the Griot in The Children's Legacy, in a red, green, and gold sequined headwrap with large gold earrings"
               fill
               priority

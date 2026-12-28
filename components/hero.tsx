@@ -21,7 +21,7 @@ export function Hero() {
     >
       {/* Background photo */}
       <Image
-        src="/images/hero-stage-dark.png"
+        src="/images/hero-stage-dark.webp"
         alt="A single warm spotlight falling on an empty theatre stage above rows of darkened, empty seats"
         fill
         priority
