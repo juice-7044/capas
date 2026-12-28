@@ -30,9 +30,8 @@ const spaceGrotesk = Space_Grotesk({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default:
-      "Lola Louis' Creative & Performing Arts | Bronx Performing Arts Nonprofit",
-    template: '%s | Lola Louis\u2019 Creative & Performing Arts',
+    default: "Lola Louis' Creative & Performing Arts | Bronx Nonprofit",
+    template: '%s | CAPAS',
   },
   description:
     'A Northeast Bronx 501(c)(3) performing arts nonprofit founded by Lola Louis in 1985. For 30 years we taught piano, voice, dance, drama, and musical theatre. Help us reopen — free classes for every age. Fund a chair for $1.',
@@ -68,7 +67,7 @@ export const metadata: Metadata = {
       'A 30-year Northeast Bronx performing arts nonprofit, raising the curtain again. Help us reopen with free classes for every age — fund a chair for $1.',
     images: [
       {
-        url: '/images/og-capas.png',
+        url: '/images/og-capas.jpg',
         width: 1200,
         height: 630,
         alt: 'Rows of empty chairs in a bright community hall, waiting to be filled',
@@ -80,7 +79,7 @@ export const metadata: Metadata = {
     title: "Lola Louis' Creative & Performing Arts | Bronx Performing Arts Nonprofit",
     description:
       'A 30-year Northeast Bronx performing arts nonprofit, raising the curtain again. Fund a chair for $1.',
-    images: ['/images/og-capas.png'],
+    images: ['/images/og-capas.jpg'],
   },
   robots: {
     index: true,

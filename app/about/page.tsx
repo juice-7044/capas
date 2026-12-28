@@ -7,7 +7,7 @@ import { InstrumentAccent } from '@/components/instrument-accent'
 import { Reveal } from '@/components/reveal'
 
 export const metadata: Metadata = {
-  title: 'Our Story · 30 Years in the Northeast Bronx | CAPAS',
+  title: 'Our Story: 30 Years in the Northeast Bronx',
   description:
     'Three decades of performing arts education in the Northeast Bronx — from a living-room piano studio on Lowerre Place in 1976, to a 501(c)(3) nonprofit, to a movement raising the curtain again, free for all.',
   alternates: { canonical: '/about' },

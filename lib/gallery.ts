@@ -15,7 +15,7 @@ export type GalleryItem = {
 export const GALLERY_ITEMS: GalleryItem[] = [
   {
     id: 'tcl-griot',
-    src: '/images/lola-griot.png',
+    src: '/images/lola-griot.webp',
     alt: 'A performer costumed as a West African Griot storyteller',
     caption: 'The Griot opens the journey — The Children\u2019s Legacy',
     production: 'The Children\u2019s Legacy',
@@ -24,7 +24,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
   },
   {
     id: 'tcl-drummer',
-    src: '/images/drummer.jpg',
+    src: '/images/drummer.webp',
     alt: 'A drummer performing live on stage',
     caption: 'Live percussion drives the ensemble scenes',
     production: 'The Children\u2019s Legacy',
@@ -33,7 +33,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
   },
   {
     id: 'tcl-trailer',
-    src: '/images/hero-stage-dark.png',
+    src: '/images/hero-stage-dark.webp',
     alt: 'A darkened theater stage lit by a single spotlight',
     caption: 'Production trailer — The Children\u2019s Legacy revival',
     production: 'The Children\u2019s Legacy',
@@ -43,7 +43,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
   },
   {
     id: 'recital-piano',
-    src: '/images/piano-hands.jpg',
+    src: '/images/piano-hands.webp',
     alt: 'Hands playing piano during a student recital',
     caption: 'Spring piano recital',
     production: 'Studio Recitals',
@@ -52,7 +52,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
   },
   {
     id: 'recital-violin',
-    src: '/images/violin-macro.jpg',
+    src: '/images/violin-macro.webp',
     alt: 'Close-up of a violin being played',
     caption: 'Strings showcase',
     production: 'Studio Recitals',
@@ -61,7 +61,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
   },
   {
     id: 'recital-guitar',
-    src: '/images/guitar.png',
+    src: '/images/guitar.webp',
     alt: 'An acoustic guitar resting on a stool',
     caption: 'Guitar students take the stage',
     production: 'Studio Recitals',
@@ -70,7 +70,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
   },
   {
     id: 'community-kids',
-    src: '/images/bronx-kids.png',
+    src: '/images/bronx-kids.webp',
     alt: 'Children in an arts workshop',
     caption: 'After-school arts workshop in the Northeast Bronx',
     production: 'Community Performances',
@@ -79,7 +79,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
   },
   {
     id: 'community-seniors',
-    src: '/images/bronx-seniors.png',
+    src: '/images/bronx-seniors.webp',
     alt: 'Senior adults participating in a music class',
     caption: 'It is never too late to start — our seniors program',
     production: 'Community Performances',
@@ -88,7 +88,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
   },
   {
     id: 'community-adults',
-    src: '/images/bronx-adults.png',
+    src: '/images/bronx-adults.webp',
     alt: 'Adults rehearsing together in a studio',
     caption: 'Adult ensemble rehearsal',
     production: 'Community Performances',
@@ -97,7 +97,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
   },
   {
     id: 'community-highlight',
-    src: '/images/hero-chairs-light.png',
+    src: '/images/hero-chairs-light.webp',
     alt: 'Rows of chairs set for a community performance',
     caption: 'Season highlight reel',
     production: 'Community Performances',

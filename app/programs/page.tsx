@@ -7,7 +7,7 @@ import { InstrumentAccent } from '@/components/instrument-accent'
 import { Reveal } from '@/components/reveal'
 
 export const metadata: Metadata = {
-  title: 'Programs · Free Classes, Opening Soon | CAPAS',
+  title: 'Programs: Free Classes, Opening Soon',
   description:
     'A preview of the free performing arts classes coming to the Northeast Bronx — piano, ballet, hip-hop, guitar, violin, and drama. Join the waitlist for opening day.',
   alternates: { canonical: '/programs' },

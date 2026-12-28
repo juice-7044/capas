@@ -8,14 +8,14 @@ export const metadata: Metadata = {
 }
 
 const PHOTOS = [
-  { src: '/images/legacy/tcl-keyart.png', caption: 'The Griot summons the ancestors' },
-  { src: '/images/legacy/still-griot.png', caption: 'The Griot, center stage' },
-  { src: '/images/legacy/still-visitation.png', caption: 'The Visitation \u2014 ancestral guidance' },
+  { src: '/images/legacy/tcl-keyart.webp', caption: 'The Griot summons the ancestors' },
+  { src: '/images/legacy/still-griot.webp', caption: 'The Griot, center stage' },
+  { src: '/images/legacy/still-visitation.webp', caption: 'The Visitation \u2014 ancestral guidance' },
   {
-    src: '/images/legacy/still-demonstration.png',
+    src: '/images/legacy/still-demonstration.webp',
     caption: 'The Demonstration \u2014 empowerment and unity',
   },
-  { src: '/images/legacy/still-ensemble.png', caption: 'The full company at curtain call' },
+  { src: '/images/legacy/still-ensemble.webp', caption: 'The full company at curtain call' },
 ]
 
 export default function LegacyGalleryPage() {

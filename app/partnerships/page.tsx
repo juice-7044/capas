@@ -6,7 +6,7 @@ import { LeadForm } from '@/components/lead-form'
 import { Reveal } from '@/components/reveal'
 
 export const metadata: Metadata = {
-  title: 'Corporate Partnerships | Lola Louis\u2019 Creative & Performing Arts',
+  title: 'Corporate Partnerships',
   description:
     'Build with us, not for us. Early corporate partners are drawn into the blueprint of a reopening Bronx arts institution. Four tiers, from Chair Holder to Legacy Producer.',
   alternates: { canonical: '/partnerships' },

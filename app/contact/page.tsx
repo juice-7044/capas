@@ -7,7 +7,7 @@ import { Mail, MapPin, Clock } from 'lucide-react'
 import { SITE } from '@/lib/site'
 
 export const metadata: Metadata = {
-  title: 'Contact | Lola Louis\u2019 Creative & Performing Arts',
+  title: 'Contact Us',
   description:
     'Questions about classes, donations, partnerships, or the reopening? Reach the founder and team directly. No \u201cDear Supporter\u201d — a real person replies.',
   alternates: { canonical: '/contact' },

@@ -5,7 +5,7 @@ import { LegalDoc, type LegalSection } from '@/components/legal-doc'
 import { SITE } from '@/lib/site'
 
 export const metadata: Metadata = {
-  title: 'Privacy Policy | CAPAS',
+  title: 'Privacy Policy',
   description:
     'How Lola Louis\u2019 Creative & Performing Arts collects, uses, and protects the personal information of donors, families, and website visitors.',
   alternates: { canonical: '/privacy' },

@@ -7,7 +7,7 @@ import { InstrumentAccent } from '@/components/instrument-accent'
 import { Reveal } from '@/components/reveal'
 
 export const metadata: Metadata = {
-  title: 'Legacy · Who We Are, Alumni & Awards | CAPAS',
+  title: 'Our Legacy: Alumni & Awards',
   description:
     'Who we are, our mission, the notable alumni who came through our doors, and the citations and awards CAPAS has earned for its work in the Bronx community.',
   alternates: { canonical: '/our-legacy' },
@@ -119,7 +119,7 @@ export default function LegacyPage() {
       {/* Notable alumni */}
       <section className="relative overflow-hidden bg-secondary py-24 text-secondary-foreground sm:py-32">
         <Image
-          src="/images/drummer.jpg"
+          src="/images/drummer.webp"
           alt=""
           aria-hidden="true"
           fill

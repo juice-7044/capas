@@ -7,7 +7,7 @@ import { Reveal } from '@/components/reveal'
 import { ShieldCheck, HeartHandshake, FileText, Building2 } from 'lucide-react'
 
 export const metadata: Metadata = {
-  title: 'Donate — Fund a Chair | Lola Louis\u2019 Creative & Performing Arts',
+  title: 'Donate: Fund a Chair for $1',
   description:
     'We reopen when the room fills. Fund a chair from $1 and put your name on the founding wall. 501(c)(3) — every gift is tax-deductible.',
   alternates: { canonical: '/donate' },
