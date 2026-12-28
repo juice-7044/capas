@@ -82,6 +82,13 @@ export default function DonatePage() {
             </div>
 
             <p className="leading-relaxed text-muted-foreground">
+              <span className="font-medium text-foreground">If we raise less than $261,000:</span> we
+              can stage a shorter version, the opening scene and Act II, for $161,000 including the
+              education program. If gifts fall short of that, we&apos;ll produce Act II in a smaller
+              theater, with simpler costumes and effects.
+            </p>
+
+            <p className="leading-relaxed text-muted-foreground">
               Giving $1,000 or more? See the{' '}
               <Link
                 href="/partnerships"
