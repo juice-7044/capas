@@ -19,8 +19,18 @@ const SOCIAL_ICONS = {
 export function SiteFooter() {
   return (
     <footer className="border-t border-primary/20 bg-primary text-primary-foreground">
+      <section aria-label="Newsletter" className="bg-purple-dark">
+        <div className="mx-auto grid max-w-7xl gap-10 px-6 py-16 lg:grid-cols-[1fr_1.6fr] lg:gap-20 lg:py-20">
+          <p className="max-w-sm text-pretty text-lg leading-relaxed text-cream/90">
+            Our newsletter has news of the play, the studio and the people behind both. We ask for
+            your first name because we don&apos;t do &ldquo;Dear Supporter.&rdquo;
+          </p>
+          <NewsletterForm />
+        </div>
+      </section>
+
       <div className="mx-auto max-w-7xl px-6 py-16">
-        <div className="grid gap-12 lg:grid-cols-[1.5fr_1.3fr_1fr_1fr_1fr]">
+        <div className="grid gap-12 lg:grid-cols-[2fr_1fr_1fr_1fr]">
           <div>
             <Image
               src="/images/capas-logo-ivory-gold.webp"
@@ -36,17 +46,6 @@ export function SiteFooter() {
             <p className="mt-6 text-balance font-display text-lg leading-snug text-cream">
               {SITE.tagline}
             </p>
-          </div>
-
-          {/* Newsletter */}
-          <div>
-            <h3 className="font-label text-[0.7rem] text-cream">Newsletter</h3>
-            <p className="mt-4 max-w-xs text-sm leading-relaxed text-cream/75">
-              First name required. We don&apos;t do &ldquo;Dear Supporter.&rdquo;
-            </p>
-            <div className="mt-4 max-w-xs">
-              <NewsletterForm />
-            </div>
             <ul className="mt-6 flex flex-wrap gap-3">
               {SOCIALS.map((s) => {
                 const Icon = SOCIAL_ICONS[s.icon]
