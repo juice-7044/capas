@@ -330,24 +330,6 @@ export const CAST_BY_SCENE = [
   },
 ] as const
 
-export const REVIEWS = [
-  {
-    quote:
-      'A stunning revival that bridges generations\u2014part history lesson, part spiritual awakening. The Griot\u2019s presence alone is worth the price of admission.',
-    source: 'Bronx Arts Review',
-  },
-  {
-    quote:
-      'Lola Louis wrote a play that refuses to look away, and this cast honors every word of it. Raw, tender, and ultimately hopeful.',
-    source: 'Uptown Stage Journal',
-  },
-  {
-    quote:
-      'The Visitation scene\u2014with Garvey, Malcolm, King, and Shaka Zulu\u2014drew audible gasps and, by the end, a standing ovation.',
-    source: 'Community Theatre Notes',
-  },
-]
-
 export const TESTIMONIALS = [
   {
     quote:
