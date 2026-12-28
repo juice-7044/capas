@@ -1,5 +1,6 @@
 import { after, NextResponse } from 'next/server'
 import { Composio } from '@composio/core'
+import { confirmationFor } from '@/lib/confirmations'
 import { TEXT_CONSENT } from '@/lib/text-consent'
 
 /**
@@ -80,15 +81,25 @@ async function sendEmail(composio, message) {
   await execute(composio, tool, args)
 }
 
-/** Email staff once the visitor has their answer. A failure here never fails the form. */
-function alertStaff(composio, { isNew, name, formName, note }) {
-  const to = process.env.LEAD_ALERT_EMAIL
-  if (!to) return
-  const who = name.replace(/\s+/g, ' ').slice(0, 80)
-  after(async () => {
+/**
+ * Once the visitor has their answer, email staff, then send the visitor a
+ * confirmation if the form has one. A failure here never fails the form.
+ */
+function sendEmails(composio, { isNew, name, firstName, email, formName, note }) {
+  const send = async (label, message) => {
     try {
-      await sendEmail(composio, {
-        to,
+      await sendEmail(composio, message)
+    } catch (error) {
+      console.error(`${label} not sent:`, error)
+    }
+  }
+  const who = name.replace(/\s+/g, ' ').slice(0, 80)
+  const confirmation = confirmationFor(formName, firstName)
+
+  after(async () => {
+    if (process.env.LEAD_ALERT_EMAIL) {
+      await send('Lead alert', {
+        to: process.env.LEAD_ALERT_EMAIL,
         subject: isNew ? `New website lead: ${who}` : `New website message: ${who}`,
         text: [
           isNew
@@ -97,9 +108,8 @@ function alertStaff(composio, { isNew, name, formName, note }) {
           `Form: ${formName}\n${note}`,
         ].join('\n\n'),
       })
-    } catch (error) {
-      console.error('Lead alert not sent:', error)
     }
+    if (confirmation) await send('Confirmation', { to: email, ...confirmation })
   })
 }
 
@@ -183,9 +193,11 @@ export async function POST(request) {
       (await findByEmail(composio, 'SALESFORCE_SEARCH_CONTACTS', CONTACT, email)) ||
       (await findByEmail(composio, 'SALESFORCE_SEARCH_LEADS', LEAD, email))
 
-    const alert = {
+    const submission = {
       isNew: !id,
       name: [firstName, answers.lastName || rest.join(' ')].filter(Boolean).join(' ') || email,
+      firstName,
+      email,
       formName,
       note,
     }
@@ -204,7 +216,7 @@ export async function POST(request) {
       })
       // The description already holds the message, so no note is needed.
       if (Object.keys(args).some((name) => normalize(name) === 'description')) {
-        alertStaff(composio, alert)
+        sendEmails(composio, submission)
         return NextResponse.json({ ok: true })
       }
       id = objectsIn(data)
@@ -215,7 +227,7 @@ export async function POST(request) {
 
     await run(composio, 'SALESFORCE_CREATE_NOTE', { parentid: id, title, body: note, content: note })
 
-    alertStaff(composio, alert)
+    sendEmails(composio, submission)
     return NextResponse.json({ ok: true })
   } catch (error) {
     console.error('Form not saved to Salesforce:', error)

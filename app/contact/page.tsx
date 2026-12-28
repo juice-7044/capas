@@ -19,7 +19,7 @@ export default function ContactPage() {
       <PageHero
         eyebrow="Say hello"
         title="A real person reads every note."
-        intro="Whether you're a family waiting for classes, a would-be partner, or a neighbor with a question — write to us. We don't do auto-replies or “Dear Supporter.”"
+        intro="Whether you're a family waiting for classes, a would-be partner, or a neighbor with a question — write to us. You'll get a quick note that your message arrived, then a reply from a real person."
       />
 
       <section className="bg-off-white py-20 sm:py-28">
