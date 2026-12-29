@@ -7,7 +7,7 @@ import {
   LinkedinIcon,
 } from '@/components/social-icons'
 import { NewsletterForm } from '@/components/newsletter-form'
-import { FOOTER_COLUMNS, SITE, SOCIALS } from '@/lib/site'
+import { CANDID_SEAL, FOOTER_COLUMNS, SITE, SOCIALS } from '@/lib/site'
 
 const SOCIAL_ICONS = {
   facebook: FacebookIcon,
@@ -64,6 +64,24 @@ export function SiteFooter() {
                 )
               })}
             </ul>
+            <a
+              href={CANDID_SEAL.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-8 inline-block rounded-sm transition-opacity hover:opacity-85"
+            >
+              {/* Served by Candid so the seal updates itself when our level or year changes */}
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={CANDID_SEAL.image}
+                alt={`Candid transparency seal: view ${SITE.name}'s profile on Candid`}
+                width={112}
+                height={112}
+                loading="lazy"
+                decoding="async"
+                className="h-28 w-28 object-contain"
+              />
+            </a>
           </div>
 
           {FOOTER_COLUMNS.map((col) => (
