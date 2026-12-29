@@ -47,6 +47,11 @@ export const SOCIALS = [
   },
 ] as const
 
+export const CANDID_SEAL = {
+  href: 'https://app.candid.org/profile/7052868/lola-louis-creative-performing-arts-inc-20-5554439/?pkId=7e7c2456-7d59-4088-b4f0-7d21ed4cfeb1',
+  image: 'https://widgets.guidestar.org/prod/v1/pdp/transparency-seal/7052868/svg',
+} as const
+
 export const FOOTER_COLUMNS = [
   {
     title: 'Explore',
